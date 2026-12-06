@@ -1,0 +1,96 @@
+# Changelog
+
+## 0.4.21-RC2 — 2026-12-06
+
+Publication packaging release: documented source, explicit installer manifest, component notices, portable regression checks and automatic prereleases. Existing gameplay behavior and saved-data ownership are preserved.
+
+## 0.4.19-RC1 — 2026-12-04
+
+Sync action bar keys in the active native global or character binding set without changing its selection or writing the inactive store. Add General keybindings, default Common, with independent Own/Common/Role selection. Capture registered movement, targeting, bags, chat and UI commands, including available addon bindings; direct spell/macro, pet/stance and arbitrary CLICK commands remain outside this portable module.
+
+Both modules share one conflict-checked transaction and native save. Contradictory assignments fail before adapter writes. Missing target providers are skipped without clearing their keys. Empty lists remove bindings; an absent legacy module preserves local general keys. Read-only template preparation, explicit capture, compact storage, transfer validation, rollback, combat and editor guards are preserved.
+
+After installing, unlock and capture on the configured source to publish the new general block; apply on followers. EC Save and Save own UI do not publish templates. Global mode intentionally updates the account-wide binding content while keeping the native checkbox unchanged. Existing action templates need no new capture for the scope fix.
+
+Verification: `python -B -m unittest test_general_bindings test_binding_scope test_binding_removal`; full source/archive and saved-data evidence in `Development/Keybindings_0419_20261204`. Offline checks; no automatic installation or WTF writes.
+
+Earlier entries below are historical.
+
+## 0.4.18-RC2.2 — 2026-12-04
+
+Honor the native global keybinding choice. Automatic/manual RUIS sync leaves active account-wide keys and both disk stores untouched, despite old own snapshots, ROLE/COMMON/OFF, login or talent changes. Character-key sync requires native Character Specific Keybindings to be enabled. RUIS Common selects a template source and does not change native scope. Transaction rollback restores its captured set directly. Global masters can still publish templates. No snapshot migration or new capture is needed.
+
+Validation: `python -B -m unittest test_binding_scope test_binding_removal` from Development; native ElvUI checkbox body, independent account/character stores, fresh VM and rollback. Release evidence: `Development/BindingScope_20261204/REPORT_HU.md`. Offline verification; no automatic deployment or WTF changes.
+
+## 0.4.18-RC2.1 — 2026-12-04
+
+Fix removed/rebound action keys returning from stale own-state keymaps. Restore only displaced unrelated commands or commands omitted by legacy snapshots. Raise gold section edges above parent backdrops on every reuse. Respect active WA anchor modes and native self-reference fallback; dormant frame references cannot block geometry. Existing templates remain usable; no new capture or SavedVariables migration. Close the client to install, restart, then `/ruis apply` on a follower.
+
+All 29 saved module groups are audited through current source and the release payload. Private saved replay and remaining missing WA anchors are documented in `Development/LoadAudit_20261204/REPORT_HU.md`. Offline verification; no automatic deployment or WTF changes.
+
+## 0.4.15 beta — 2026-11-30
+
+## 0.4.18-RC2 — 2026-12-03
+
+Optional Viper preferencesV4; MRH display/activation/mover ownership, private-state exclusion and native-operation guards. Package: `RoleUISync_v0.4.18_RC2.zip`. Validation and release proof: `_Knowledge/RC2Repairs_20261203/REPORT_HU.md` in the canonical collection. This RC2 package is not automatically deployed. Earlier dated reports below retain their original scope.
+
+## 0.4.17-RC1 — 2026-11-30
+
+RC1 promotion after the user reported successful client testing of 0.4.16. New patch version and package; runtime behavior unchanged. Version identifiers and current release documentation updated. No live deployment; previous versioned archives preserved.
+
+Cover released Raid Cooldowns beta93 preferences: Healer Mana warnings and native threshold endpoints; per-key Own/Other notification channels; explicitly requested AutoInvite password, channels and eligibility/rank/level/cap filters; help language, RL summary geometry, Buff Watch visibility, Raid Tools migration and eighth Operations mover. Separate optional raidPreferencesV2 preserves older templates and rollback. Respect native password validation, critical<low, header dragging and active invitation guards; never start invitations while applying preferences. Validate original 0.4.14 failures and real beta93 code through logout/reload, transfer, two talents, modes, native readers and rollback. Raid/personal/runtime data retain ownership. Addon-only ZIP remains enforced; MRC source and WTF are not modified.
+
+## 0.4.14 — 2026-11-30
+
+Strip the Interface/AddOns wrapper; package RoleUISync directly at ZIP root. Current build.py delegates to the maintained validated packager. Exclude historical test reports from the installable payload. Runtime behavior, dependency/SavedVariables contracts and user data are unchanged.
+
+## 0.4.13 beta — 2026-11-30
+
+Save current Carbonite dock/Favorites language, PlayerAlias display toggles, GRM personal display/reminders, GuildDKP language/launcher/bid-strip width, DeathRollMate settlement geometry, GearLens tooltip presentation and compact Healer Mana preferences. Keep private operational data and permissions with their owners. Accept actual current mana-list dimensions; old bounds blocked complete capture. A separate optional generation preserves legacy templates and transaction rollback. Validate original-archive failure, real logout handler, fresh-VM reload, transfer, both talents, modes, guards and absent-root rollback; offline only.
+
+# Changelog
+
+## 0.4.12 beta — 2026-11-29
+
+- Enumerated installed addons through the original indexed API. Hid absent providers and the retired Visual Plan import stub; recognized integrated Carbonite positions in Revisited and distinguished disabled from unloaded.
+- Fixed old own-layout activation replay while addon synchronization is OFF, including explicit recovery; filtered activation by installed managed names and protected required dependencies. Legacy-addon migration only disables a present enabled predecessor.
+- Added current MRC/Auctions/GuildDKP/GearLens/Carbonite display preferences and 22 native mover positions, per-view Social sizes and Raid Fails review dimensions. Generic ElvUI application preserves per-addon mover ownership. Personal filters, data, plans and financial state remain excluded.
+- Added named gold sections and persistent blue/native-caret input focus with pooled lifecycle restoration.
+- Verified 11 new scenarios, native skins, save/follower/transfer/rollback, ownership and idle work. Current WA/Carbonite/GearLens regression passes 105 checks; two original-Carbonite checks are explicitly skipped because that obsolete client addon is absent. Live-client validation pending.
+
+## 0.4.11 beta — 2026-11-28
+
+- Stopped treating DataStore core names and addon profile keys as owned characters. Personal Characters snapshots, local RUIS use and explicit manual registration supply ownership evidence.
+- Applied the same filtered registry to rows, own-character count and master dropdown; kept unverified legacy records stored and recoverable through manual registration or later local login.
+- Preserved existing role assignments, layouts, recovery points and configured sources. Ownership survives local compact storage and is excluded from template transfer.
+- Reproduced the 0.4.10 defect and verified nine ownership/UI scenarios. A read-only replay of local saved data shows 65 names reduced to 12 own characters, 53 unverified records retained and no missing personal snapshots. Live verification pending.
+
+## 0.4.10 beta — 2026-11-28
+
+- Applied GRM's blue/gold Mortoize title, gold section headings, dark panels, alternating rows and persistent blue selection.
+- Used native ElvUI panel/control skins and profile font size/style, including the fork's Highlight text fallback; preserved standalone operation.
+- Separated the overlapping Save own UI and Reload UI actions.
+- Verified the four pages, dialogs, pooled controls, original installed ElvUI skin/font bodies and GRM style parity offline. Save/restore and source-capture regressions pass; live rendering pending.
+
+## 0.4.9 beta — 2026-11-25
+
+- Added common, role and local preferences for Raid Fails, DeathRollMate, GRM, GuildDKP display, InspectData, PlayerAlias, GearLens help language and Visual Plan popups.
+- Extended Raid Cooldowns to the boss panel, Auctions to workshop preferences and Carbonite Revisited to current gathering options.
+- Added Lua 5.1 regression coverage for source capture, follower apply, recovery, transfer, rollback, legacy templates and character-local data.
+
+## 2026-11-24 — Development source migration
+
+- Established the GitHub-ready source repository from the current `0.4.8` working tree.
+- Added repository documentation, Git ignore/attribute rules and editor defaults.
+- Preserved runtime source bytes, assets, original release notes and existing attribution.
+- No addon release or runtime change was made by this migration.
+
+Earlier release history remains in the original documentation under `Source/`.
+
+## 2026-11-24 — Tests included
+
+Moved existing development tests and helpers beside Source, retained compatibility paths, documented prerequisites and excluded large local-only research inputs from Git.
+
+## 0.4.16 — 2026-11-30
+
+Collection audit repairs and install-only runtime packaging. Data ownership and prior archives preserved; see the collection repair report for exact behavior and verification.

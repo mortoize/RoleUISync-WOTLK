@@ -1,0 +1,292 @@
+RoleUISync 0.4.20-RC1 — gyorsabb indulás, 2026-12-05
+
+Belépéskor nem fut többé az összes karakter UI-mentésének kötelező újrainternelése.
+A Graph1 betöltés eleve megőrzi a megosztott hivatkozásokat; az új capture továbbra
+is helyesen ment, üres deduplikációs pool mellett is. A régi, nem-graph mentések
+értékei is megmaradnak. Nincs új mentésformátum vagy szükséges új etalonrögzítés.
+A kézi legacy tömörítés fejlesztői belépője megmarad, login nem hívja.
+
+A mentés/visszaállítás, WA-geometria és védett recovery, Saját/Közös/Szerepkör,
+valamint a global/character keybinding szabályai a korábbi kiadás szerint működnek.
+Zárt kliensnél telepítsd az addonmappát, majd teljesen indítsd újra a játékot.
+SavedVariables/WTF fájl nem törlendő. A 0.4.19-RC1 csomag visszaállítási pont marad.
+
+Offline ellenőrzés és korlátok: _Knowledge/RaidStabilityFix_20261205/REPORT_HU.txt.
+Ez az induláskori torlódás külön javítása; az ICC-hez tartozó LibGetFrame overlay
+önálló csomag. A kész csomag nem jelent automatikus éles telepítést.
+
+Korábbi kiadások:
+
+RoleUISync 0.4.19-RC1 — action bar és általános keybindingek, 2026-12-04
+
+A RUIS global és character módban is szinkronizálja az action bar billentyűit, a natív Character Specific Keybindings kapcsoló átállítása nélkül. Mindig az aktuálisan kiválasztott készletet menti; a másik készlet megmarad. A közös RUIS-forrás kiválasztása ettől független.
+
+Új modul: Általános keybindingek / General keybindings, alapból Közös módban. A movement, targeting, táskák, térkép, chat és kezelőfelület natív kötései, továbbá az elérhető regisztrált addonparancsok szinkronizálhatók. Külön Saját/Közös/Szerepkör választás. A közvetlen SPELL/MACRO, pet/stance és idegen CLICK parancsok nem kerülnek automatikusan ebbe a hordozható modulba.
+
+Az action bar és általános kiosztás egy ellenőrzött tranzakcióval, egyetlen natív mentéssel alkalmazódik. Az eltérő források azonos billentyűre adott, ellentmondó parancsai írás előtt látható hibát okoznak; ilyenkor igazítsd az etalonok kiosztását. Nem elérhető addonparancs kimarad, a helyi kötéseit nem törli. Az állapot a készletet, a kezelt modulokat és a kimaradó parancsok számát mutatja.
+
+Frissítés és használat:
+1. Zárt kliensnél másold a ZIP RoleUISync mappáját az Interface/AddOns alá, majd indítsd a játékot. A WTF/SavedVariables megőrzendő.
+2. A feloldott közös masteren állítsd be és mentsd az EC/WoW keybindingokat, majd Etalon mentése / /ruis capture. Az általános modul új adatköre csak friss capture-rel kerül az etalonba. Szerepkör módban az érintett másik masteren is készíts capture-t.
+3. A követőn /ruis apply. A global/character kapcsolót nem kell emiatt átállítani. Az EC Save és a Saját UI mentése önmagában nem frissíti a publikált etalont.
+
+A régi action bar etalonok tovább használhatók. Hiányzó általános blokk nem töröl és nem állít vissza általános kötéseket. Nincs automatikus adattisztítás vagy etalonfeloldás. Global módban a választott kiosztás az account közös kiosztását frissíti. Combat és nyitott keybinder alatt az alkalmazás vár.
+
+Offline Lua 5.1 ellenőrzés és kiadási bizonyíték: Development/Keybindings_0419_20261204. A csomag nem települ automatikusan; natív klienspróba még szükséges.
+
+Korábbi kiadások (történeti leírások; az új működés a fenti):
+
+RoleUISync 0.4.18-RC2.2 — 2026-12-04
+
+A WoW/ElvUI natív global keybinding-választása elsőbbséget kap. Ha a Character Specific Keybindings nincs bekapcsolva, a RUIS nem tölti rá sem a saját karakteres mentést, sem a szerep- vagy közös etalon keybindingjait, és nem írja át egyik natív bindingkészletet sem. A többi UI-beállítás továbbra is szinkronizálható. Az állapotsor jelzi a global keybindingok megőrzését. Karakterenkénti keybindingszinkronhoz a natív Character Specific Keybindings kapcsoló bekapcsolása szükséges; a RUIS Common/Közös mód ettől külön a követett etalon forrását választja ki.
+
+Ez a korábbi SaveBindings(2) kényszert javítja, amely alkalmazáskor újra bekapcsolta az egyéni kiosztást. A tranzakciós rollback a korábbi készletet közvetlenül állítja vissza. A master global módból is menthet etalont a karakterenkénti módot választó követőknek. A régi mentések érvényesek, új capture nem szükséges.
+
+Telepítés: zárt kliensnél másold a ZIP RoleUISync mappáját az Interface/AddOns alá, indítsd újra a klienst, a keybinderben kapcsold ki a Character Specific Keybindings beállítást és ments. A /ruis apply, reload, új belépés és talentváltás ezután megtartja a global kiosztást. A csomag nem települ automatikusan. Részletek: Development/BindingScope_20261204/REPORT_HU.md a fejlesztői repositoryban.
+
+Korábbi kiadások:
+
+RoleUISync 0.4.18-RC2.1 — 2026-12-04
+
+Javítva: a saját mentés régi action bar keybindingjai nem írhatják felül az etalonban törölt vagy áthelyezett kötéseket. Az arany szakaszkeret a panel háttere fölött marad, lapváltás és újrafelhasználás után is. WA Screen/UIParent és más, nem Select Frame módjánál a régi, inaktív anchor-hivatkozás nem blokkolja a geometria betöltését.
+
+A meglévő #65 TANK/DPS etalon használható, új capture nem szükséges ehhez a javításhoz. Telepítsd a ZIP RoleUISync mappáját zárt kliensnél az Interface/AddOns alá, indítsd újra a klienst, Bailookon /ruis apply. A kézi /ruis save saját állapotot ment; a master etalont az Etalon mentése / /ruis capture frissíti, feloldott etalonnál. Az ElvUI keybinder Save gombja önmagában csak a WoW keybindingokat menti.
+
+A 2026-12-04-es, csak olvasott mentésauditban 66 aura 10 ténylegesen hiányzó Select Frame anchorra hivatkozik; ezek geometriája biztonsági okból helyben marad. A részletes lista és a 29 paramétercsoport ellenőrzése: Development/LoadAudit_20261204/REPORT_HU.md a fejlesztői repositoryban. A WA trigger/script/load, karakterhelyi adatok és meglévő mentések megmaradnak. Offline ellenőrzés; élő klienspróba még szükséges. A csomag nem települ automatikusan.
+
+Korábbi kiadási leírások:
+
+RoleUISync 0.4.15 beta: Raid Cooldowns beta93 új warning/notification/AutoInvite beállításainak mentése. Az AutoInvite jelszó és szűrők is átkerülnek. Új /ruis capture szükséges az etalonon; követőn /ruis apply és a jelzett /reload. A ZIP RoleUISync mappája közvetlenül az Interface/AddOns alá másolható.
+
+RoleUISync 0.4.14 beta: a ZIP RoleUISync mappáját közvetlenül a játék Interface/AddOns könyvtárába másold. Nincs további burkolómappa. A 0.4.13 mentési javításai változatlanok.
+
+RoleUISync 0.4.13 beta: új beállítások mentése és Healer Mana kompatibilitás. Részletek a runtime addon PREFERENCE_COVERAGE_HU.md fájljában. A feloldott masteren új /ruis capture szükséges, követőn /ruis apply és a kért /reload. Régi mentést ne törölj.
+
+Korábbi útmutató:
+
+0.4.12 beta – csak telepített addonok, védett és külön engedélyezhető aktiválás; új saját addonpanelek és ElvUI mozgatók szinkronja, címes arany szakaszok és kék inputfókusz. Az új mezőkhöz feloldott etalonon /ruis capture, követőn /ruis apply és a kért /reload. Részletek README.md és CURRENT_SYNC_HU.md.
+
+0.4.11 beta – csak saját karakterek a listában és a masterválasztóban. A bizonytalan régi rekordok megmaradnak elrejtve; saját offline karakter a Karakter hozzáadása gombbal vehető fel. Frissítés után /reload; új capture és WTF-törlés nem szükséges. Részletek README.md. Offline tesztelt, élő próba függőben.
+
+0.4.10 beta – GRM-hez igazított Mortoize design: arany–kék fejléc, natív ElvUI vezérlők és profilfont, tartós kék kijelölés. Új capture nem szükséges. Addonfrissítés után /reload. Részletek az addon README.md fájljában. Offline tesztelt; élő klienspróba függőben.
+
+0.4.9 beta – Raid Cooldowns bossválasztó, Raid Fails, Auctions szakmaablak és a további saját addonok beállításai. A közös forrás karakterén és talentjén /ruis capture, a követőn /ruis apply, majd kérésre /reload. Modulonkénti részletek az addon README.md fájljában.
+
+0.4.8: forrás saját állapota is frissül kézi etalonmentéskor; MRT Raid Cooldowns natív leállítás; nameplate főkapcsolók kéziek. Forráson feloldás, helyes elrendezés, /ruis wa save, /ruis capture, /reload. Részletek README.md.
+
+0.4.7: pet bar minden kaszton pet jelenléthez kötve; nameplate állapot azonnal frissül; tooltip CVar szinkronhoz új /ruis capture szükséges a forráson, követőn /ruis apply. Részletek README.md.
+
+0.4.6: Auctions háttérmunka miatti téves betöltési tiltás javítva; pet bar Hunter BE, DK KI. /ruis apply, kérésre /reload; új capture nem kell. Részletek README.md.
+
+RoleUISync 0.4.5: Raid Cooldowns mindhárom panelpozíció. Új /ruis capture a beállított forráson; követőn /ruis apply és reload. Fogyóeszközök karakterhelyiek. Lásd README.md.
+
+0.4.4: Raid Cooldowns és Auctions külön COMMON modul. Új /ruis capture szükséges a közös forráson; követőn /ruis apply és kérésre /reload. Részletek: README.md.
+
+ROLE UI SYNC 0.4.0 – WA-POZÍCIÓK, CARBONITE ÉS SAJÁT GEARLENS
+
+WotLK 3.3.5a klienshez. Magyar és angol konfigurációs felület.
+
+ÚJ A 0.4.0-BAN: KÜLÖN WA-POZÍCIÓMENTÉS ÉS VISSZAÁLLÍTÁS
+A WA/Merfin ablak alján külön mentés, visszaállítás és visszavonás gomb van.
+A Mit szinkronizáljon? lapon közvetlen visszaállító gomb is elérhető.
+
+1. Az adott szerepkör masterével és talentjével rendezd el a WA-kat, majd
+   kattints a WA-pozíciók mentése gombra. A meglévő etalon WA-elrendezését
+   az első indításkor alapként átveszi, ha rendelkezésre áll.
+2. Ezután importálhatod az új Merfin WA-kat. Az import és az automatikus
+   masterfrissítés nem írja felül ezt a külön pozíciómentést.
+3. Zárd be a natív WA-/billentyűszerkesztőt, és harcon kívül kattints a
+   WA-pozíciók visszaállítása gombra. Csak az elrendezést állítja vissza.
+
+Az új működési feltételek, scriptek, load szabályok és UID-k megmaradnak.
+UID alapján egyeztet; ennél a kézi műveletnél azonos név és auratípus alapján
+is visszaállíthat, ha az import új UID-t hozott. A tárolt szülőcsoportnak is
+egyeznie kell. Az eltérő vagy hiányzó elemeket kihagyja és összesíti.
+Az új aurák, amelyekhez nincs mentett elrendezés, érintetlenül maradnak.
+Az automatikus szinkron továbbra is szigorúan UID szerint egyeztet.
+
+Szerepkörös mentést a hozzá tartozó master menthet, a követő karakterek
+visszaállíthatják. Saját UI esetén karakterenként és talentenként külön
+pozíciómentés készül. Az utolsó WA-visszaállítás külön visszavonható.
+Parancsok: /ruis wa save, /ruis wa restore, /ruis wa undo.
+
+CARBONITE ÉS A SAJÁT CARBONITE REVISITED
+Két új modul alapból Közös: Carbonite ablakpozíciók és Carbonite Revisited
+beállítások. Frissítés után egyszer lépj be a közös beállítások masterével,
+hogy az új adatokat is eltárolja. A natív ablakelrendezést és méretezést is
+kezeli, így a Carbonite nem írja vissza helyettük a korábbi képernyőpozíciót.
+A térkép, HUD, quest watch és a többi natív ablak mentett helye átvihető.
+A pillanatnyi megnyitás/minimalizálás állapota külön marad.
+
+A Revisited megjelenése, natív UI-beállításai, térképi megjelenítési opciói
+és gyűjtés-megjelenítési szűrői közösek lehetnek. A küldetések, taxi-előzmények,
+saját és importált node-adatok, közösségi adatok és térképpásztázás nem kerülnek át.
+Egyes natív opcióknál az addon UI-újratöltést jelezhet.
+
+GEARLENS: KARAKTERENKÉNT SAJÁT VÁLASZTÁSOK
+A figyelt tárgyminőségek, class/spec szűrők, tanácsadási spec és a többi
+GearLens-beállítás nem másolódik a masterből. ElvUI-profilváltás és ismételt
+szinkron közben is a karakter saját választásai maradnak meg. A már létező
+talentprofil saját választásait megtartja; új profil a karakter aktuális
+beállításaiból indul. A régi, GearLens-adatot is tartalmazó masterprofilokat
+is figyelmen kívül hagyja ebből a szempontból. Az exportkód sem viszi át őket.
+
+FRISSÍTÉS 0.3.0-RÓL
+Zárt játék mellett másold a ZIP Interface mappáját a WoW főmappájába
+felülírással, majd indítsd újra a játékot. A meglévő WTF fájlokat tartsd meg.
+A 0.3.0 memóriacsökkentése és tömör mentési formátuma megmaradt.
+
+ÚJ A 0.3.0-BAN
+Javítja a felület folyamatos memórianövekedését: a lapok, választólisták és
+párbeszédpanelek új elemek létrehozása helyett a meglévőket használják újra.
+A bezárt import/export ablak elengedi a hosszú kódot és az import előnézetét.
+
+Az azonos mentett UI-adatokat közösen tárolja. A két master, a karakterek
+saját talentelrendezése és a három visszaállítási pont továbbra is megmarad.
+Kijelentkezéskor kisebb mentési formátumot ír; belépéskor ezt automatikusan
+visszatölti. A korábbi konfigurációt magától átveszi, nem kell újrabeállítani.
+A háttérben futó szinkronból is kikerült több felesleges teljes másolás.
+
+A mentett adataiddal végzett Lua 5.1 tesztben a tartós memória kb. 11,3 MB-ról
+4,5 MB-ra csökkent (60%). Húsz teljes felületböngészési kör után a régi verzió
+12 800 további elemet hozott létre, az új egyet sem. Az azonos tesztíróval
+előállított mentés kb. 82%-kal kisebb. Ezek tesztmérések; a játékban mutatott
+értékek eltérhetnek. A teszt mindkét verziónál azonos szemétgyűjtést használt,
+az addon nem kényszerít szemétgyűjtést. A játékban: /ruisync memory.
+
+FRISSÍTÉS 0.1.x VAGY 0.2.0 VERZIÓRÓL
+1. Zárd be teljesen a játékot. Őrizd meg a korábbi RoleUISync.lua mentésedet.
+2. A ZIP Interface mappáját másold a WoW főmappájába felülírással.
+3. Indítsd újra a játékot. A /ruisync paranccsal ellenőrizd a beállításokat,
+   és próbáld ki mindkét talentet. A WTF-ben semmit nem kell törölni.
+
+A 0.3.0 első mentése után a régebbi addonverziókhoz a korábbi SavedVariables
+fájlt is vissza kell állítani. Ehhez külön biztonsági másolat készült a most
+beolvasott mentésedről. A nyilvános addon ZIP személyes mentést nem tartalmaz.
+
+ÚJ A 0.2.0-BAN
+Teljesen új, ElvUI-stílusú konfiguráció: bal oldali menü, külön Tank/DPS és
+Healer masterpanel, rendezett karakter- és modultáblázatok. Egységes lapos
+gombok, választólisták, jelölőnégyzetek, görgetősávok és szövegmezők készültek.
+A WA/Merfin, a karakterfelvétel és az import/export ablak is ezt használja.
+
+Betöltött ElvUI mellett átveszi a beállított betűtípust, kiemelőszínt és
+panelszíneket. ElvUI nélkül saját sötét megjelenéssel működik. Kisebb képernyőn
+az ablak mérete automatikusan igazodik a rendelkezésre álló helyhez.
+ElvUI-témaváltás után zárd be és nyisd meg újra a konfigurációt.
+
+FRISSÍTÉS KORÁBBI 0.1.x VERZIÓRÓL
+Zárt játék mellett írd felül az Interface\AddOns\RoleUISync mappa fájljait
+a ZIP tartalmával, majd teljesen indítsd újra a játékot. A masterek, a két
+talent szerepkörei, a kizárt karakterek, az etalonok és a mentések megmaradnak.
+A szinkronizálás szabályai változatlanok. A WTF-ben semmit nem kell törölni.
+
+ÚJ A 0.1.2-BEN
+Az Altoholichoz hasonlóan automatikusan összegyűjti a DataStore által ismert
+accountok és realmek karaktereit. Altoholic nélkül a betöltött addonprofilok
+karakterneveit is felhasználja. A Karakterek / talentek lapon új Lista frissítése
+gomb és karakterszámláló látszik; az elérhető kasztot és szintet is megjeleníti.
+Az új karakterek a masterválasztóban is megjelennek. A már beállított szerepkörök
+és kizárások megmaradnak, a szerepköröket talentenként továbbra is te választod.
+Csak a már mentett, betöltött adatokból ismeri a többi karaktert. A két account
+közös SavedVariables mappájával az abban rögzített nevek is elérhetők. Más
+felhasználónál DataStore-adatmegosztás vagy karakterenkénti belépés szükséges,
+ha nincs közös mentésük. Egy offline master etalonját a kijelölt talenttel
+történő belépéskor tudja elkészíteni.
+
+A WA/Merfin ablak és a többi párbeszédpanel a főablak elé kerül. A hátterük
+nem engedi át a kattintást az alatta lévő gombokra, a választólisták pedig
+a párbeszédpanel fölött jelennek meg.
+
+FRISSÍTÉS 0.1.0-RÓL VAGY 0.1.1-RŐL
+Javítja a ScrollFrame_OnLoad hibát a választólistákban, a karakterlistán,
+a WA-csoportoknál és az import/export ablakban. Zárt játék mellett írd felül
+az Interface\AddOns\RoleUISync mappa fájljait a ZIP tartalmával, majd indítsd
+újra a játékot. A korábbi masterek, talentenkénti szerepkörök, etalonok és
+biztonsági mentések megmaradnak. A WTF-ben semmit nem kell törölni.
+
+TELEPÍTÉS
+1. Zárd be a játékot, és tartsd meg a jelenlegi WTF biztonsági mentését.
+2. A ZIP Interface mappáját másold a WoW főmappájába. A helyes hely:
+   Interface\AddOns\RoleUISync\RoleUISync.toc
+3. Teljesen indítsd újra a játékot. Nyisd meg: /ruisync vagy /ruis.
+
+ÁTÁLLÁS A KORÁBBI ADDONRÓL
+Az első indításkor a betöltött MortoizeUISync mentését automatikusan
+átveszi Tank/DPS etalonként, a régi vezérlőt pedig leállítja és kikapcsolja.
+Ezt követően a Role UI Sync maradjon bekapcsolva. A régi mentést nem törli.
+Ha a régi addon már az első indítás előtt ki volt kapcsolva, a mentése nem
+feltétlenül töltődik be; ekkor jelöld ki a jelenlegi kész UI-t új masterként.
+
+Először Mortoize-zal lépj be. Az Áttekintés / masterek lapon ellenőrizd a
+Tank/DPS master karakterét és talenthelyét. A régi addon ezt még nem tárolta,
+ezért fontos az ellenőrzés. Az átállás után /reload vagy kijelentkezés menti
+lemezre az új konfigurációt.
+
+KEZDŐ BEÁLLÍTÁS MÁS FELHASZNÁLÓNAK
+Állítsd be a kívánt UI-t, és az aktív talenttel kattints az adott szerepkörnél
+az „Ez a karakter és az aktív talent” gombra. Ugyanannak a karakternek az
+első talentje lehet a Tank/DPS, a második a Healer master. Két külön karakter
+is választható. Másik, még offline karakter a listából vagy kézzel is felvehető;
+az ő etalonja a kijelölt talenttel történő belépéskor készül el.
+
+KARAKTEREK ÉS DUAL TALENT
+A Karakterek / talentek lapon mindkét talent külön állítható:
+Tank/DPS, Healer vagy Saját UI. A jobb oldali Saját UI pipa mindkét talentet
+kizárja a master követéséből. A forráskarakter kijelölt talentje frissítheti
+csak az adott etalont. Respec után jelzi a változást, a választott szerepkört
+nem módosítja helyetted.
+
+Talentváltás után automatikusan a megfelelő elrendezés jön. Harcban és nyitott
+WA-/billentyűszerkesztő mellett várakozik. Ha még nincs megfelelő etalon,
+megtartja a jelenlegi UI-t. A szükséges /reload külön látszik a felületen.
+
+A Saját UI attól az állapottól indul, amelyet a segédaddon az adott karakteren
+már látott vagy éppen rögzít. Egy korábban nem mentett régi elrendezést nem tud
+kitalálni. A kezelt WA-pozíciókat, Cell-megjelenést és más kezelt közös UI-adatokat
+saját mentésből állítja vissza. Az auralogika, a közösen telepített aurák,
+raid-note-ok és más nem megjelenési adatok továbbra is az eredeti addonhoz tartoznak.
+
+MIT SZINKRONIZÁLJON?
+Csoportonként választható: szerepkör szerint, közös, vagy saját/kikapcsolva.
+A közös beállításokat a kiválasztott Tank/DPS vagy Healer master szolgáltatja.
+Az ElvUI normál elrendezése és általános megjelenése külön kezelhető; így például
+a UI-skála közös maradhat eltérő healer elrendezés mellett is.
+
+A billentyűk gombhelyekhez tartoznak. A karakter saját spelljeit, makróit és
+tárgyait a barokon megtartja. Az egérgombokat és módosító kombinációkat is kezeli.
+Ütközésnél a master action bar-kötése kap elsőbbséget. A másik szerepkörre
+visszaváltáskor a korábban kiszorított saját funkciót is visszaállítja.
+A Cell kasztos kattintáskötéseit, a DBM bossstatisztikáit és az MRT jegyzeteit
+nem másolja. Az addonok ki-/bekapcsolásának másolása alapból ki van kapcsolva.
+
+WA / MERFIN
+Minden auracsoport vagy csak a kiválasztott csoportok és alauráik kezelhetők.
+Azonosító alapján pozíciót, méretet, anchort és elrendezést másol. Az aurák
+logikáját nem telepíti át: más telepítésen ugyanazt az auracsomagot külön is
+fel kell tenni. A Merfin-paneligazítás opcionális; mindkét szerepkörnél külön
+forrás Main Panel választható. Több specpanelnél ezt érdemes kézzel megadni.
+
+MENTÉSEK / ÁTVITEL
+Karakterenként a legutóbbi három alkalmazás előtti mentést tartja meg.
+Visszaállításhoz a megfelelő talent legyen aktív. A visszaállított talent
+Saját UI-ra vált, így a következő szinkron nem írja rögtön felül.
+
+Az export/import az etalonokat és a szinkronszabályokat viszi át. A karakterlistát,
+a masterhozzárendeléseket, a helyi visszaállítási adatokat nem küldi tovább.
+Először ellenőrizd a beillesztett importkódot, majd kattints az alkalmazásra.
+Az importált etalonok zárolva indulnak; az utolsó import külön visszavonható.
+
+Két normál, külön account között export/import vagy külön beállított közös
+SavedVariables mappa kell. Az addon nem hoz létre közös mappát, és nem ad át
+élőben adatot két futó kliens között. Nálad a meglévő közös mappa továbbra is
+ellátja az egymás után használt accountok közötti átadást.
+
+ELLENŐRZÉS
+Lua 5.1 tesztek, valódi 1718-as aurageometria, a telepített ElvUI/AceDB kódjával
+végzett regressziós ellenőrzések és szimulált konfigurációs felület. A részletes
+eredmény a TEST_RESULTS.json fájlban található. Ez az első általános béta;
+játékon belüli próba még szükséges. A csomag készítése nem módosította a játékot.
+
+A korábbi 2.1-es ZIP továbbra is használható visszaállási lehetőségként.
+A kód megosztható és módosítható; a feltételeket a LICENSE tartalmazza.

@@ -1,0 +1,10 @@
+{
+  "description": "Local-only inputs excluded from Git; hashes identify existing fixtures, not download permissions. Existing research scripts and provenance documents describe origins.",
+  "files": [
+    {
+      "path": "Development/__pycache__/test_gearlens_local.cpython-314.pyc",
+      "bytes": 10612,
+      "sha256": "ee825bd14c0fc5df95a643a22e871f4f552f3a574e077405b9ebdcac874b8849"
+    }
+  ]
+}

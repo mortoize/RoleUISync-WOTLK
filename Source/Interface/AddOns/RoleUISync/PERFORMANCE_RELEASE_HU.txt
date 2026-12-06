@@ -1,0 +1,5 @@
+RoleUISync 0.4.21-RC1 – 2026-12-06
+
+Aktuális ETALON mellett szerepkörönként 1–5 korábbi, valóban megváltozott verzió (alap: 3). Nincs új tartós teljes karakter-backup. Az egyszeri migráció a Login/Talent change backupokat eltávolítja; a LOCAL állapot, master-kötések, WA-pozícióvédelem és korábbi kézi recovery pontok megmaradnak. Új Recovery választók; visszaállítás új ETALON-revíziót tesz közzé, az élő UI alkalmazása továbbra külön művelet. Import, Undo és védett WA-pozíciómentés is megőrzi az előző ETALON-t. Változatlan CVars/frame-pozíciók nem kérnek fölösleges refresh-t, a kényszerített refresh és UserPlaced-tulajdon megmarad. Opt-in adapterenkénti capture/apply mérés.
+
+Csak forrás és javítócsomag. Nincs élő telepítés vagy külső WTF-írás. Offline Lua5.1/widget ellenőrzés; natív Dalaran/ICC/egér/kurzor elfogadás külön szükséges. Teljes kliensrestart az új TOC-modulokhoz.

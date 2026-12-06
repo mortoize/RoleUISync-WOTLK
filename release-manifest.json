@@ -1,0 +1,63 @@
+{
+  "addon": "RoleUISync",
+  "repository": "mortoize/RoleUISync-WOTLK",
+  "version": "0.4.21-RC2",
+  "previous_version": "0.4.21-RC1",
+  "roots": [
+    "RoleUISync"
+  ],
+  "main_toc": "RoleUISync/RoleUISync.toc",
+  "version_field": "Version",
+  "license_payload": "RoleUISync/LICENSE",
+  "asset_name": "RoleUISync-WOTLK-{version}.zip",
+  "files": {
+    "RoleUISync/Adapters.lua": "Source/Interface/AddOns/RoleUISync/Adapters.lua",
+    "RoleUISync/Addons.lua": "Source/Interface/AddOns/RoleUISync/Addons.lua",
+    "RoleUISync/Bindings.lua": "Source/Interface/AddOns/RoleUISync/Bindings.lua",
+    "RoleUISync/Carbonite.lua": "Source/Interface/AddOns/RoleUISync/Carbonite.lua",
+    "RoleUISync/Characters.lua": "Source/Interface/AddOns/RoleUISync/Characters.lua",
+    "RoleUISync/Core.lua": "Source/Interface/AddOns/RoleUISync/Core.lua",
+    "RoleUISync/CurrentPreferences.lua": "Source/Interface/AddOns/RoleUISync/CurrentPreferences.lua",
+    "RoleUISync/Data.lua": "Source/Interface/AddOns/RoleUISync/Data.lua",
+    "RoleUISync/Display.lua": "Source/Interface/AddOns/RoleUISync/Display.lua",
+    "RoleUISync/LICENSE": "LICENSE",
+    "RoleUISync/Mortoize.lua": "Source/Interface/AddOns/RoleUISync/Mortoize.lua",
+    "RoleUISync/OLVASS_EL.txt": "Source/Interface/AddOns/RoleUISync/OLVASS_EL.txt",
+    "RoleUISync/PERFORMANCE_RELEASE_HU.txt": "Source/Interface/AddOns/RoleUISync/PERFORMANCE_RELEASE_HU.txt",
+    "RoleUISync/PREFERENCE_COVERAGE_HU.md": "Source/Interface/AddOns/RoleUISync/PREFERENCE_COVERAGE_HU.md",
+    "RoleUISync/PreferenceCoverage.lua": "Source/Interface/AddOns/RoleUISync/PreferenceCoverage.lua",
+    "RoleUISync/Preferences.lua": "Source/Interface/AddOns/RoleUISync/Preferences.lua",
+    "RoleUISync/README.md": "Source/Interface/AddOns/RoleUISync/README.md",
+    "RoleUISync/RaidCooldowns.lua": "Source/Interface/AddOns/RoleUISync/RaidCooldowns.lua",
+    "RoleUISync/Retention.lua": "Source/Interface/AddOns/RoleUISync/Retention.lua",
+    "RoleUISync/RoleUISync.toc": "Source/Interface/AddOns/RoleUISync/RoleUISync.toc",
+    "RoleUISync/Storage.lua": "Source/Interface/AddOns/RoleUISync/Storage.lua",
+    "RoleUISync/THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.md",
+    "RoleUISync/Theme.lua": "Source/Interface/AddOns/RoleUISync/Theme.lua",
+    "RoleUISync/Transfer.lua": "Source/Interface/AddOns/RoleUISync/Transfer.lua",
+    "RoleUISync/UI.lua": "Source/Interface/AddOns/RoleUISync/UI.lua",
+    "RoleUISync/Util.lua": "Source/Interface/AddOns/RoleUISync/Util.lua",
+    "RoleUISync/WAPositions.lua": "Source/Interface/AddOns/RoleUISync/WAPositions.lua",
+    "RoleUISync/WeakAuras.lua": "Source/Interface/AddOns/RoleUISync/WeakAuras.lua"
+  },
+  "tests": [
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_publication.py"
+    ],
+    [
+      "Development/test_startup_storage.py"
+    ],
+    [
+      "Development/test_etalon_retention.py"
+    ]
+  ],
+  "ci_dependencies": [],
+  "dependency_addons": [],
+  "release_notes": "Publication packaging release: documented source, explicit installer manifest, component notices, portable regression checks and automatic prereleases. Existing gameplay behavior and saved-data ownership are preserved."
+}
