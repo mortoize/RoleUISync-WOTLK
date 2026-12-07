@@ -1,6 +1,6 @@
 # RoleUISync — Español (España)
 
-> Documentación de la versión `0.4.22-RC4` (versión preliminar RC).
+> Documentación de la versión `0.4.22-RC5` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Sinopsis](overview.md)

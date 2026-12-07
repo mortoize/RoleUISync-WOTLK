@@ -1,6 +1,6 @@
 # RoleUISync
 
-> Documentation for version `0.4.22-RC4` (RC prerelease).
+> Documentation for version `0.4.22-RC5` (RC prerelease).
 
 - [English](enUS/README.md)
 - [Magyar](huHU/README.md)

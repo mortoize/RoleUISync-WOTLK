@@ -1,6 +1,6 @@
 # RoleUISync-WOTLK
 
-> A `0.4.22-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.4.22-RC5` verzió dokumentációja (RC előkiadás).
 
 Role-based UI templates, recovery and controlled profile transfers.
 

@@ -8,7 +8,7 @@
 Текущая версия: **0.4.21-RC2** (предварительный выпуск).
 
 <!-- installer-download:start -->
-**Скачайте устанавливаемый ZIP:** [RoleUISync-WOTLK-0.4.21-RC2.zip](https://github.com/mortoize/RoleUISync-WOTLK/releases/download/v0.4.21-RC2/RoleUISync-WOTLK-0.4.21-RC2.zip))
+**Скачайте устанавливаемый ZIP:** [RoleUISync-WOTLK-0.4.22-RC5.zip](https://github.com/mortoize/RoleUISync-WOTLK/releases/download/v0.4.22-RC5/RoleUISync-WOTLK-0.4.22-RC5.zip))
 
-[Примечания к выпуску и контрольные суммы SHA256] (https://github.com/mortoize/RoleUISync-WOTLK/releases/tag/v0.4.21-RC2). Это предварительный выпуск RC/beta). ZIP - это постоянный актив выпуска и загрузки без учетной записи. Ярлык `releases/latest` от GitHub исключает предварительные выпуски; используйте ссылки выше. Автоматическая загрузка исходного кода (zip) ** является источником разработки, а не установщиком.
+[Примечания к выпуску и контрольные суммы SHA256] (https://github.com/mortoize/RoleUISync-WOTLK/releases/tag/v0.4.22-RC5). Это предварительный выпуск RC/beta). ZIP - это постоянный актив выпуска и загрузки без учетной записи. Ярлык `releases/latest` от GitHub исключает предварительные выпуски; используйте ссылки выше. Автоматическая загрузка исходного кода (zip) ** является источником разработки, а не установщиком.
 <!-- установщик скачать:end -->

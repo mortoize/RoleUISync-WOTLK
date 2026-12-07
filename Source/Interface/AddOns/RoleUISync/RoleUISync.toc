@@ -2,7 +2,7 @@
 ## Title: |cff76b8e7Mortoize's|r |cffd7b56dRole UI Sync|r
 ## Notes: Tank/DPS and Healer UI templates, per-talent roles, own layouts and backups
 ## Author: Role UI Sync contributors
-## Version: 0.4.22-RC4
+## Version: 0.4.22-RC5
 ## SavedVariables: RoleUISyncDB, MortoizeLocale_RoleUISync
 ## SavedVariablesPerCharacter: RoleUISyncCharDB
 ## OptionalDeps: MortoizeUISync, DataStore, DataStore_Characters, ElvUI, MerfinUI, MerfinPlus, MRT, DBM-Core, DBM-StatusBarTimers, Skada, Omen, Cell, WeakAuras, ShadowedUnitFrames, Carbonite, ElvUI_CarboniteRevisited, Mortoizes_RaidCooldowns, Mortoizes_RaidHelper, Mortoizes_Auctions, Mortoizes_RaidFails, DeathRollMate, ElvUI_GRM, ElvUI_GuildDKP, ElvUI_InspectData, ElvUI_PlayerAlias, ElvUI_GearLens, MTR_WotLK_Visual_Plan

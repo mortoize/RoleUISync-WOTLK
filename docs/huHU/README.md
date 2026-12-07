@@ -1,6 +1,6 @@
 # RoleUISync — Magyar
 
-> A `0.4.22-RC4` verzió dokumentációja (RC előkiadás).
+> A `0.4.22-RC5` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Áttekintés](overview.md)
