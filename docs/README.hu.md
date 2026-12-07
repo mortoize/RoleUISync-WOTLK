@@ -1,5 +1,7 @@
 # RoleUISync-WOTLK
 
+> A helyi `0.4.22-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.4.21-RC2`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+
 Role-based UI templates, recovery and controlled profile transfers.
 
 Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.4.21-RC2.
@@ -14,3 +16,7 @@ Original WoW 3.3.5a / build 12340 / Interface 30300 / Lua 5.1. Verzió: 0.4.21-R
 A Releases oldal telepítő ZIP-jének addonmappáit másold az Interface/AddOns alá, teljesen bezárt játék mellett. A WTF/SavedVariables megmarad. A Source és Development könyvtár fejlesztői forrás, nem telepítési burkolómappa.
 
 A kötelező és opcionális függések külön szerepelnek a TOC-kban. Az offline CI nem natív render-, combat- vagy FPS-igazolás. Részletek: [README](../README.md), [tesztek](../TESTING.md), [licencek](../THIRD_PARTY_NOTICES.md).
+
+## Fejlesztés támogatása
+
+Ha hasznosak az addonok, a fejlesztést a [Buy Me a Coffee](https://buymeacoffee.com/mortoize) oldalon támogathatod. Köszönöm! A támogatás önkéntes.
