@@ -1,6 +1,6 @@
 # RoleUISync-WOTLK
 
-> A helyi `0.4.22-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.4.21-RC2`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.4.22-RC4` verzió dokumentációja (RC előkiadás).
 
 Role-based UI templates, recovery and controlled profile transfers.
 

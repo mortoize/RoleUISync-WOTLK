@@ -1,6 +1,6 @@
 # RoleUISync — Español (España)
 
-> Documentación de la versión de desarrollo local `0.4.22-RC3`. El instalador publicado sigue siendo `0.4.21-RC2`; las nuevas funciones de idioma y ayuda descritas aquí aún no están incluidas en esa descarga.
+> Documentación de la versión `0.4.22-RC4` (versión preliminar RC).
 
 - [Instalación y actualizaciones](installation.md)
 - [Sinopsis](overview.md)

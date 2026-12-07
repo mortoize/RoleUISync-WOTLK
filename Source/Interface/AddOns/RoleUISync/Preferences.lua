@@ -9,6 +9,7 @@ local positive = function(value) return type(value) == "number" and value > 0 en
 local function register(id, schema, roots, guard, check)
     local adapter = {}
     NS.adapters[id] = adapter
+    adapter.canApply=function() if guard then guard() end end
     function adapter.validate(snapshot)
         local clean = P.select(snapshot, schema, id)
         if check then check(clean) end
@@ -39,7 +40,7 @@ local function register(id, schema, roots, guard, check)
 end
 
 local function elv() return ElvUI and ElvUI[1] end
-local language = P.enum("hu en")
+local language = P.enum("auto enUS huHU deDE frFR esES esMX ruRU koKR zhCN zhTW hu en HU EN enGB")
 local dkpAmount = P.range(0, 100, true)
 local failRule = {enabled=B, severity=P.enum("MINOR MEDIUM MAJOR WIPE"), dkp=dkpAmount}
 register("raidfails", {
@@ -81,7 +82,7 @@ register("deathroll", {settings={
     betSilver=P.range(0,99,true), betCopper=P.range(0,99,true), timeoutSeconds=P.range(0,300,true),
     autoJoin=B, validateRange=B, lockParticipants=B, requireJoinRequest=B, autoReportResult=B, timeoutEnabled=B,
     commEnabled=B, acceptRemoteSync=B, reportChannel=P.enum("AUTO SAY PARTY RAID SELF"), watchScope=P.enum("SAY PARTY RAID NEARBY"),
-    inviteScope=P.enum("TARGET PARTY RAID"), language=P.enum("huHU enUS"), soundEnabled=B, showCountdown=B,
+    inviteScope=P.enum("TARGET PARTY RAID"), language=P.enum("auto enUS huHU deDE frFR esES esMX ruRU koKR zhCN zhTW hu en HU EN enGB"), soundEnabled=B, showCountdown=B,
     lockFrame=B, minimapEnabled=B, minimapAngle=N, scale=P.range(0.7,1.5), point=anchor, relativePoint=anchor, x=N, y=N,
     countdownPoint=anchor, countdownRelativePoint=anchor, countdownX=N, countdownY=N,
 }}, function()
@@ -97,7 +98,10 @@ register("inspectdata", {account={
     if elv() and elv().InspectData then return {account=_G} end
 end)
 
-register("playeralias", {settings={enabled=B, chat=B, scanOnLogin=B}, account={ElvUI_PlayerAliasLanguage=language}}, function()
+-- Preserve the saved choice, including auto; resolving it on the source would
+-- incorrectly force that client's language onto a different follower client.
+local playerAliasLanguage=P.enum("auto enUS huHU deDE frFR esES esMX ruRU koKR zhCN zhTW hu en HU EN enGB")
+register("playeralias", {settings={enabled=B, chat=B, scanOnLogin=B}, account={ElvUI_PlayerAliasLanguage=playerAliasLanguage}}, function()
     if elv() and elv().PlayerAliasService and type(ElvUIPlayerAliasDB) == "table" then
         return {settings=ElvUIPlayerAliasDB, account=_G}
     end
@@ -147,7 +151,7 @@ function NS.guardRaidHelper()
     end
 end
 local helperBinding=P.enum("none calendar settings signup new help sync")
-register("raidhelper", {settings={language=P.enum("huHU enUS"),view=P.enum("list week month"),
+register("raidhelper", {settings={language=P.enum("auto enUS huHU deDE frFR esES esMX ruRU koKR zhCN zhTW hu en HU EN enGB"),view=P.enum("list week month"),
     rowHeight=P.range(22,32,true),scale=P.range(.75,1.25),ownFilter=B,minimap=B,angle=N,
     bindings={left=helperBinding,right=helperBinding,middle=helperBinding,shift=helperBinding,alt=helperBinding}}},function()
     local m=MortoizesRaidHelper

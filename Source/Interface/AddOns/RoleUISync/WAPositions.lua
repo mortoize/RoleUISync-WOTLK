@@ -12,7 +12,10 @@ local HU={
  ["No WA position undo for this character and talent."]="Ennél a karakternél és talentnél nincs visszavonható WA-visszaállítás.",
  ["WA positions restored: %d matched, %d matched by name, %d skipped."]="WA-pozíciók visszaállítva: %d egyezés, ebből %d név szerint, %d kihagyva.",
 }
-local function message(text)return U.database().settings.language=="hu"and(HU[text]or text)or text end
+local function message(text)
+    local L=_G.RoleUISync_DocumentationLocale
+    return L and L:Text(text,HU[text])or(U.database().settings.language=="hu"and(HU[text]or text)or text)
+end
 local function store()
     local db=U.database()
     db.waRecovery=db.waRecovery or {roles={},characters={}}

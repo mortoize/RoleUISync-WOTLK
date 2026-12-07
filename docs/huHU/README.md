@@ -1,6 +1,6 @@
 # RoleUISync — Magyar
 
-> A helyi `0.4.22-RC3` fejlesztői verzió dokumentációja. A publikált telepítő továbbra is `0.4.21-RC2`; az itt leírt új nyelvi és súgófunkciók még nem részei annak a letöltésnek.
+> A `0.4.22-RC4` verzió dokumentációja (RC előkiadás).
 
 - [Telepítés és frissítés](installation.md)
 - [Áttekintés](overview.md)

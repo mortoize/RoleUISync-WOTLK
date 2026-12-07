@@ -1,17 +1,17 @@
 # RoleUISync-WOTLK
 
-> Documentation for local development candidate `0.4.22-RC3`. The published installer remains `0.4.21-RC2`; newer language/help features described here are not yet in that download.
+> Documentation for version `0.4.22-RC4` (RC prerelease).
 
 
 Role-based UI templates, recovery and controlled profile transfers.
 
 **Original World of Warcraft 3.3.5a · build 12340 · Interface 30300 · Lua 5.1.**
-Current version: **0.4.21-RC2** (prerelease).
+Current version: **0.4.22-RC4** (prerelease).
 
 <!-- installer-download:start -->
-**Download the installable ZIP:** [RoleUISync-WOTLK-0.4.21-RC2.zip](https://github.com/mortoize/RoleUISync-WOTLK/releases/download/v0.4.21-RC2/RoleUISync-WOTLK-0.4.21-RC2.zip)
+**Download the installable ZIP:** [RoleUISync-WOTLK-0.4.22-RC4.zip](https://github.com/mortoize/RoleUISync-WOTLK/releases/download/v0.4.22-RC4/RoleUISync-WOTLK-0.4.22-RC4.zip)
 
-[Release notes and SHA256 checksums](https://github.com/mortoize/RoleUISync-WOTLK/releases/tag/v0.4.21-RC2). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
+[Release notes and SHA256 checksums](https://github.com/mortoize/RoleUISync-WOTLK/releases/tag/v0.4.22-RC4). This is an RC/beta prerelease. The ZIP is a permanent release asset and downloads without an account. GitHub's `releases/latest` shortcut excludes prereleases; use the links above. The automatic **Source code (zip)** download is the development source, not the installer.
 <!-- installer-download:end -->
 
 ## Install and update

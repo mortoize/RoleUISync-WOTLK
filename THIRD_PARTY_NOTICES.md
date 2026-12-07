@@ -4,7 +4,7 @@ Existing source headers, author credits, license texts and provenance documents 
 
 ## Existing license files
 
-- [Interface/AddOns/RoleUISync/LICENSE](Source/Interface/AddOns/RoleUISync/LICENSE)
+- Interface/AddOns/RoleUISync/LICENSE (`Source/Interface/AddOns/RoleUISync/LICENSE`, local historical reference)
 
 Retain these notices and any file-specific attribution when redistributing the corresponding source or assets.
 
@@ -13,4 +13,4 @@ Retain these notices and any file-specific attribution when redistributing the c
 The root MIT grant covers original Mortoize work only. Existing component headers, author credits and supplied license texts remain authoritative for their files. Separate runtime dependencies are not claimed as Mortoize code.
 
 Component notice files:
-- [Source/Interface/AddOns/RoleUISync/LICENSE](Source/Interface/AddOns/RoleUISync/LICENSE)
+- Source/Interface/AddOns/RoleUISync/LICENSE (`Source/Interface/AddOns/RoleUISync/LICENSE`, local historical reference)

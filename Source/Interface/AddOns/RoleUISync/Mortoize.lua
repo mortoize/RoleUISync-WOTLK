@@ -65,6 +65,7 @@ local function idle(m, kind)
 end
 
 A.raidcooldowns={}
+A.raidcooldowns.canApply=function()local m=raid();if m then idle(m,"raid")end end
 function A.raidcooldowns.validate(snapshot)
     local out={settings=selectScalars(snapshot.settings,raidFields)}
     for key,fields in pairs({commandPanel=panelFields,personalActions=personalFields,buffWatch=buffFields}) do
@@ -121,6 +122,7 @@ function A.raidcooldowns.apply(snapshot)
 end
 
 A.auctions={}
+A.auctions.canApply=function()local m=auctions();if m then idle(m,"auctions")end end
 function A.auctions.validate(snapshot)
     local out={settings=selectScalars(snapshot.settings,auctionFields)}
     if snapshot.workshop~=nil then out.workshop=P.select(snapshot.workshop,auctionDisplay,"Auctions") end

@@ -1,6 +1,6 @@
 # RoleUISync
 
-> Documentation for local development candidate `0.4.22-RC3`. The published installer remains `0.4.21-RC2`; newer language/help features described here are not yet in that download.
+> Documentation for version `0.4.22-RC4` (RC prerelease).
 
 - [English](enUS/README.md)
 - [Magyar](huHU/README.md)

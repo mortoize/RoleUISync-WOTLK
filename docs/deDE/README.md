@@ -1,6 +1,6 @@
 # RoleUISync — Deutsch
 
-> Dokumentation des lokalen Entwicklungskandidaten `0.4.22-RC3`. Das veröffentlichte Installationspaket bleibt `0.4.21-RC2`; die hier beschriebenen neuen Sprach- und Hilfefunktionen sind darin noch nicht enthalten.
+> Dokumentation für Version `0.4.22-RC4` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Übersicht](overview.md)

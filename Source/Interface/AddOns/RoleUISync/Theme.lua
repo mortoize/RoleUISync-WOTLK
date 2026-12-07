@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["RoleUISync_DocumentationLocale"];return L and L:Source(value)or value end
 local _,NS=...
 local Theme={gold={215/255,181/255,109/255},blue={118/255,184/255,231/255}}
 NS.Theme=Theme
@@ -215,7 +216,7 @@ function Theme.close(button)
     if s and s.HandleCloseButton then
         if not button.ruiCloseSkinned then s:HandleCloseButton(button);button.ruiCloseSkinned=true end
     else
-        button:SetNormalFontObject("GameFontNormalSmall");button:SetText("x");Theme.button(button)
+        button:SetNormalFontObject("GameFontNormalSmall");button:SetText(__m("x"));Theme.button(button)
     end
 end
 function Theme.line(parent,x,y,width,height,accent)

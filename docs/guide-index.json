@@ -1,0 +1,35 @@
+{
+  "addon": "RoleUISync",
+  "locales": [
+    "enUS",
+    "huHU",
+    "deDE",
+    "frFR",
+    "esES",
+    "esMX",
+    "ruRU",
+    "koKR",
+    "zhCN",
+    "zhTW"
+  ],
+  "chapters": [
+    {
+      "id": "installation"
+    },
+    {
+      "id": "overview"
+    },
+    {
+      "id": "reference-1"
+    },
+    {
+      "id": "reference-2"
+    },
+    {
+      "id": "reference-3"
+    },
+    {
+      "id": "localization"
+    }
+  ]
+}

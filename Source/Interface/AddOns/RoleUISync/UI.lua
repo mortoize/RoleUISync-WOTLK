@@ -1,3 +1,4 @@
+local function __m(value) local L=_G["RoleUISync_DocumentationLocale"];return L and L:Source(value)or value end
 local _,NS=...
 local U,C,T=NS.U,NS.Core,NS.Theme
 local UI={page=1,dirty=true};NS.UI=UI
@@ -87,7 +88,7 @@ local HU={
  ["Supported adapters: WotLK 3.3.5a. Other forks may need an update."]="WotLK 3.3.5a-hoz készült. Eltérő addonváltozatoknál javításra lehet szükség.",
  ["Global addon data is shared. Own UI isolates the managed appearance, not aura logic or raid notes."]="Az addonok közös adatai megmaradnak. A Saját UI a kezelt megjelenést választja külön, az auralogikát és raid-note-okat nem.",
 }
-local function tr(text) return U.database().settings.language=="hu" and (HU[text] or text) or text end
+local function tr(text) local L=_G.RoleUISync_DocumentationLocale;return L and L:Source(text)or text end
 NS.tr=tr
 local function moduleStatus(def,inventory)
     local item=NS.Addons.provider(def,inventory)
@@ -184,14 +185,14 @@ function UI.Choose(anchor,options,value,action)
         T.selected(item,option.value==value)
     end
     child:SetHeight(math.max(1,#options*30))
-    button(menu,"Close",width-110,-height-18,100,function()menu:Hide()end)
+    button(menu,__m("Close"),width-110,-height-18,100,function()menu:Hide()end)
     endBuild(previous)
 end
 local function chooseButton(parent,label,x,y,width,options,value,action)
     local b
     b=button(parent,label,x,y,width,function()UI.Choose(b,options,value,action)end)
     local font=b:GetFontString();font:ClearAllPoints();font:SetPoint("LEFT",10,0);font:SetWidth(width-34);font:SetJustifyH("LEFT")
-    local arrow=text(b,"v",width-18,-8,12,10);arrow:SetTextColor(unpack(T.accent))
+    local arrow=text(b,__m("v"),width-18,-8,12,10);arrow:SetTextColor(unpack(T.accent))
     return b
 end
 local function roles()
@@ -214,13 +215,13 @@ function UI.AddCharacter()
     local f=makeFrame("Frame",nil,UI.window);UI.addDialog=f
     foreground(f);f:SetSize(480,160);f:SetPoint("CENTER");backdrop(f);dialogHeader(f,"Name - Realm")
     local edit=makeFrame("EditBox",nil,f,"InputBoxTemplate");edit:SetSize(435,30);edit:SetPoint("TOPLEFT",22,-60);edit:SetAutoFocus(true);T.editBox(edit)
-    button(f,"Save",20,-112,150,function()
+    button(f,__m("Save"),20,-112,150,function()
         local name,realm=edit:GetText():match("^%s*(.-)%s+%-%s+(.-)%s*$")
         if not name or name=="" or realm=="" then U.say(tr("Name - Realm"));return end
         if not NS.Characters.add(name.." - "..realm) then U.say(tr("Name - Realm"));return end
         f:Hide();changed()
     end)
-    button(f,"Cancel",300,-112,150,function()f:Hide()end)
+    button(f,__m("Cancel"),300,-112,150,function()f:Hide()end)
     edit:SetScript("OnEscapePressed",function()f:Hide()end);edit:SetFocus()
     endBuild(previous)
 end
@@ -231,8 +232,8 @@ function UI.overview(parent)
     check(automatic,"Apply at login and talent switch",12,-29,db.settings.enabled,function(value)
         db.settings.enabled=value;changed()
     end)
-    button(automatic,db.settings.language=="hu" and "English" or "Magyar",694,-25,130,function()
-        db.settings.language=db.settings.language=="hu" and "en" or "hu";changed()
+    button(automatic,tr("Language"),694,-25,130,function()
+        local L=_G.RoleUISync_DocumentationLocale;if L then L:OpenHelp("localization")end
     end)
     UI.drafts=UI.drafts or {}
     UI.roleCards={}
@@ -249,11 +250,11 @@ function UI.overview(parent)
         local label=text(card,tr("Master character"),14,-48,380,11);T.fontString(label,11,true)
         chooseButton(card,draft.key or tr("Select a character"),14,-67,384,characterOptions(),draft.key,function(value)draft.key=value;changed()end)
         chooseButton(card,tr(draft.spec==2 and "Talent 2" or "Talent 1"),14,-108,144,{{value=1,label=tr("Talent 1")},{value=2,label=tr("Talent 2")}},draft.spec,function(value)draft.spec=value;changed()end)
-        button(card,"Set source",168,-108,230,function()report(C.setMaster(selectedRole,draft.key,draft.spec))end,true)
-        button(card,"Capture now",14,-190,180,function()
+        button(card,__m("Set source"),168,-108,230,function()report(C.setMaster(selectedRole,draft.key,draft.spec))end,true)
+        button(card,__m("Capture now"),14,-190,180,function()
             local ok,problem=C.captureTemplate(selectedRole,nil,true);report(ok,problem)
         end)
-        button(card,"Use current character + talent",14,-149,384,function()
+        button(card,__m("Use current character + talent"),14,-149,384,function()
             draft.key,draft.spec=U.key(),U.activeSpec();report(C.setMaster(selectedRole,draft.key,draft.spec))
         end)
         check(card,"Lock template",214,-194,template and template.locked,function(value)
@@ -267,16 +268,16 @@ function UI.overview(parent)
     text(common,tr("Common settings source"),14,-18,370)
     chooseButton(common,roleLabel(db.settings.commonSource),400,-12,424,{{value="DPS",label=tr("Tank / DPS")},{value="HEALER",label=tr("Healer")}},db.settings.commonSource,function(value)report(C.setCommonSource(value))end)
     local actions=panel(parent,12,-454,838,60,"inset");T.section(actions,tr("Actions"))
-    button(actions,"Apply now",12,-27,190,function()C.schedule("Manual apply",0)end,true)
-    button(actions,"Save own UI",212,-27,190,function()report(C.saveCurrent())end)
-    button(actions,"Reload UI",412,-27,190,function()if ReloadUI then ReloadUI()end end)
+    button(actions,__m("Apply now"),12,-27,190,function()C.schedule("Manual apply",0)end,true)
+    button(actions,__m("Save own UI"),212,-27,190,function()report(C.saveCurrent())end)
+    button(actions,__m("Reload UI"),412,-27,190,function()if ReloadUI then ReloadUI()end end)
     if not db.masters.DPS and not db.masters.HEALER then text(actions,tr("No sources configured. Prepare a UI, then select its character and active talent."),614,-20,210,11) end
 end
 function UI.characters(parent)
     local box=panel(parent,4,-44,848,430,"inset");T.section(box)
     text(parent,tr("Excluded characters keep their own saved layout."),12,-8,440)
-    button(parent,"Refresh list",460,-1,190,function()NS.Characters.discover();changed()end)
-    button(parent,"Add character",660,-1,185,UI.AddCharacter)
+    button(parent,__m("Refresh list"),460,-1,190,function()NS.Characters.discover();changed()end)
+    button(parent,__m("Add character"),660,-1,185,UI.AddCharacter)
     local keys=NS.Characters.keys()
     text(parent,tr("Own characters")..": "..#keys,12,-30,440)
     local heading=panel(parent,8,-48,838,24,"inset")
@@ -331,16 +332,16 @@ function UI.WAOptions()
     local saved,role=NS.WAPositions.current()
     text(f,saved and(tr("Saved positions")..": "..(saved.time or "").."  |  "..roleLabel(role))or tr("No protected WA positions yet"),18,-542,812,11)
     text(f,tr("Only the master saves role positions. Imports cannot overwrite this save."),18,-565,812,11)
-    button(f,"Save WA positions",18,-596,220,function()waAction(C.saveWAPositions)end)
-    button(f,"Restore WA positions",248,-596,240,function()waAction(C.restoreWAPositions)end,true)
-    button(f,"Undo WA restore",498,-596,190,function()waAction(C.undoWAPositions)end)
-    button(f,"Close",718,-596,110,function()f:Hide();changed()end)
+    button(f,__m("Save WA positions"),18,-596,220,function()waAction(C.saveWAPositions)end)
+    button(f,__m("Restore WA positions"),248,-596,240,function()waAction(C.restoreWAPositions)end,true)
+    button(f,__m("Undo WA restore"),498,-596,190,function()waAction(C.undoWAPositions)end)
+    button(f,__m("Close"),718,-596,110,function()f:Hide();changed()end)
     endBuild(previous)
 end
 function UI.modules(parent)
     UI.moduleLabels={}
-    button(parent,"WeakAuras groups / Merfin",12,-3,300,UI.WAOptions)
-    button(parent,"Restore WA positions",324,-3,240,function()waAction(C.restoreWAPositions)end,true)
+    button(parent,__m("WeakAuras groups / Merfin"),12,-3,300,UI.WAOptions)
+    button(parent,__m("Restore WA positions"),324,-3,240,function()waAction(C.restoreWAPositions)end,true)
     local box=panel(parent,4,-38,848,447,"inset");T.section(box,tr("Installed modules"))
     local child=scroll(box,8,-31,812,404)
     local inventory=NS.Addons.inventory();local visible={}
@@ -376,14 +377,14 @@ function UI.Transfer(importing)
     T.fontString(edit,11);edit:SetTextInsets(8,8,8,8)
     T.focus(edit,s)
     local preview
-    local apply=button(f,"Apply import",470,-492,165,function()
+    local apply=button(f,__m("Apply import"),470,-492,165,function()
         if preview then NS.Transfer.import(preview);f:Hide();changed() end
     end)
     apply:Disable();if not importing then apply:Hide() end
     edit:SetScript("OnTextChanged",function()preview=nil;apply:Disable()end)
     edit:SetScript("OnEscapePressed",function()edit:ClearFocus()end)
     if importing then
-        button(f,"Check import",280,-492,175,function()
+        button(f,__m("Check import"),280,-492,175,function()
             local ok,result=pcall(NS.Transfer.preview,edit:GetText())
             if ok then preview=result;status:SetText(table.concat(result.summary,"\n"));apply:Enable()
             else status:SetText(tostring(result));preview=nil;apply:Disable() end
@@ -392,7 +393,7 @@ function UI.Transfer(importing)
         local ok,result=pcall(NS.Transfer.export)
         if ok then edit:SetText(result);edit:SetFocus();edit:HighlightText() else status:SetText(tostring(result)) end
     end
-    button(f,"Close",650,-492,150,function()f:Hide()end)
+    button(f,__m("Close"),650,-492,150,function()f:Hide()end)
     UI.transferEdit,UI.transferStatus=edit,status
     f:SetScript("OnHide",function()preview=nil;edit:SetText("");apply:Disable()end)
     endBuild(previous)
@@ -413,14 +414,14 @@ function UI.recovery(parent)
             local selected=math.min(UI.historySelection[role] or 1,#history)
             local label=choices[selected] and choices[selected].label or roleLabel(role)..": "..tr("No earlier ETALON version")
             local choice=chooseButton(recovery,label,12,-58-(n-1)*35,610,choices,selected,function(value)UI.historySelection[key]=value;changed()end)
-            local restore=button(recovery,"Restore ETALON",632,-58-(n-1)*35,182,function()report(NS.Retention.restore(key,selected));changed()end)
+            local restore=button(recovery,__m("Restore ETALON"),632,-58-(n-1)*35,182,function()report(NS.Retention.restore(key,selected));changed()end)
             if #history==0 then choice:Disable() end
             if #history==0 or not U.master(role) or db.templates[role] and db.templates[role].locked then restore:Disable() end
         end
         local choices={};for i,entry in ipairs(backups)do choices[#choices+1]={value=i,label=tostring(entry.time or "").." | "..tostring(entry.reason or "")}end
         local selected=math.min(UI.legacyBackupSelection or 1,#backups)
         local choice=chooseButton(recovery,tr("Legacy own UI recovery").." ("..#backups..")",12,-137,610,choices,selected,function(value)UI.legacyBackupSelection=value;changed()end)
-        local restore=button(recovery,"Restore",632,-137,182,function()report(C.restore(selected))end)
+        local restore=button(recovery,__m("Restore"),632,-137,182,function()report(C.restore(selected))end)
         if #backups==0 then choice:Disable();restore:Disable() end
     elseif #backups==0 then
         text(recovery,tr("No recovery points yet."),18,-72,790)
@@ -429,12 +430,12 @@ function UI.recovery(parent)
         local index=i;local y=-28-(i-1)*48
         local row=panel(recovery,12,y,804,44,i%2==0 and "row" or "inset")
         text(row,entry.time.." | "..tr(entry.spec==1 and "Talent 1" or "Talent 2").."\n"..(entry.reason or ""),12,-7,594,11)
-        button(row,"Restore",630,-8,162,function()report(C.restore(index))end)
+        button(row,__m("Restore"),630,-8,162,function()report(C.restore(index))end)
     end end
     local transfer=panel(parent,12,-239,828,62,"inset");T.section(transfer,tr("Recovery / transfer"))
-    button(transfer,"Export templates",12,-28,250,function()UI.Transfer(false)end)
-    button(transfer,"Import templates",274,-28,250,function()UI.Transfer(true)end)
-    button(transfer,"Undo last import",536,-28,280,function()if not NS.Transfer.undo() then U.say("No import to undo.")end;changed()end)
+    button(transfer,__m("Export templates"),12,-28,250,function()UI.Transfer(false)end)
+    button(transfer,__m("Import templates"),274,-28,250,function()UI.Transfer(true)end)
+    button(transfer,__m("Undo last import"),536,-28,280,function()if not NS.Transfer.undo() then U.say("No import to undo.")end;changed()end)
     local lines={}
     for i,item in ipairs(U.database().log) do if i<=7 then lines[#lines+1]=(item.time or "").."  "..item.text end end
     local log=panel(parent,12,-312,828,177,"inset");T.section(log)
@@ -503,12 +504,12 @@ function UI.Toggle()
         UI.status=text(f,"",500,-18,570,11)
         UI.sidebar=panel(f,12,-74,196,586,"inset")
         UI.mainPanel=panel(f,220,-74,908,586,"inset")
-        UI.versionLabel=text(UI.mainPanel,"v"..NS.version,740,-22,150,11);UI.versionLabel:SetJustifyH("RIGHT")
+        UI.versionLabel=text(UI.mainPanel,__m("v")..NS.version,740,-22,150,11);UI.versionLabel:SetJustifyH("RIGHT")
         UI.navigationTitle=text(UI.sidebar,tr("Navigation"),14,-18,170,11)
         T.line(UI.sidebar,12,-42,172)
-        UI.sidebarFooter=text(UI.sidebar,"WotLK 3.3.5a",14,-546,168,11)
+        UI.sidebarFooter=text(UI.sidebar,__m("WotLK 3.3.5a"),14,-546,168,11)
         UI.pageTitle=text(UI.mainPanel,"",16,-17,860,18)
-        UI.caption=text(UI.mainPanel,"Tank / DPS  |  Healer  |  Dual Talent",16,-45,860,11);T.fontString(UI.caption,11,true)
+        UI.caption=text(UI.mainPanel,__m("Tank / DPS  |  Healer  |  Dual Talent"),16,-45,860,11);T.fontString(UI.caption,11,true)
         UI.tabs={}
         for i=1,4 do
             local page=i
