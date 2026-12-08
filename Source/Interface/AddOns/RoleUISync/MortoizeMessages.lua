@@ -1,6 +1,11 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["RoleUISync_DocumentationLocale"]
-L.catalogs["enUS"]={
+local factories={}
+setmetatable(L.catalogs,{__index=function(t,code)
+ local build=factories[code];if not build then return end
+ local value=build();factories[code]=nil;rawset(t,code,value);return value
+end})
+factories["enUS"]=function()return {
  ["ACTIONS_FF8059DC"]="Actions",
  ["ACTION_BAR_KEYS_F052C010"]="Action bar keys",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="Addon activation is opt-in. ",
@@ -131,8 +136,8 @@ L.catalogs["enUS"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="WeakAuras positions",
  ["WHAT_TO_SYNC_1E12DCAD"]="What to sync",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a",
-}
-L.catalogs["huHU"]={
+} end
+factories["huHU"]=function()return {
  ["ACTIONS_FF8059DC"]="Műveletek",
  ["ACTION_BAR_KEYS_F052C010"]="Action bar billentyűk",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="Az addonaktiválás külön engedélyezendő. ",
@@ -263,8 +268,8 @@ L.catalogs["huHU"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="WeakAuras pozíciók",
  ["WHAT_TO_SYNC_1E12DCAD"]="Mit szinkronizáljon?",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a",
-}
-L.catalogs["deDE"]={
+} end
+factories["deDE"]=function()return {
  ["ACTIONS_FF8059DC"]="Aktionen",
  ["ACTION_BAR_KEYS_F052C010"]="Tasten der Aktionsleiste",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="Die Addon-Aktivierung ist Opt-in. ",
@@ -395,8 +400,8 @@ L.catalogs["deDE"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="WeakAuras-Positionen",
  ["WHAT_TO_SYNC_1E12DCAD"]="Was zu synchronisieren",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a",
-}
-L.catalogs["frFR"]={
+} end
+factories["frFR"]=function()return {
  ["ACTIONS_FF8059DC"]="Actions",
  ["ACTION_BAR_KEYS_F052C010"]="Clés de barre d' action",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="L'activation d'Addon est opt-in. ",
@@ -527,8 +532,8 @@ L.catalogs["frFR"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="Positions de WeakAuras",
  ["WHAT_TO_SYNC_1E12DCAD"]="Quoi synchroniser",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a",
-}
-L.catalogs["esES"]={
+} end
+factories["esES"]=function()return {
  ["ACTIONS_FF8059DC"]="Acciones",
  ["ACTION_BAR_KEYS_F052C010"]="Cayos de barra de acción",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="La activación de Addon es opt-in. ",
@@ -659,8 +664,8 @@ L.catalogs["esES"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="Posiciones de WeakAuras",
  ["WHAT_TO_SYNC_1E12DCAD"]="Qué sincronizar",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a",
-}
-L.catalogs["esMX"]={
+} end
+factories["esMX"]=function()return {
  ["ACTIONS_FF8059DC"]="Acciones",
  ["ACTION_BAR_KEYS_F052C010"]="Cayos de barra de acción",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="La activación de Addon es opt-in. ",
@@ -791,8 +796,8 @@ L.catalogs["esMX"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="Posiciones de WeakAuras",
  ["WHAT_TO_SYNC_1E12DCAD"]="Qué sincronizar",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a",
-}
-L.catalogs["ruRU"]={
+} end
+factories["ruRU"]=function()return {
  ["ACTIONS_FF8059DC"]="Меры",
  ["ACTION_BAR_KEYS_F052C010"]="Ключи Action Bar",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="Активация аддона является opt-in. ",
@@ -923,8 +928,8 @@ L.catalogs["ruRU"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="Позиции WeakAuras",
  ["WHAT_TO_SYNC_1E12DCAD"]="Что синхронизировать",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a",
-}
-L.catalogs["koKR"]={
+} end
+factories["koKR"]=function()return {
  ["ACTIONS_FF8059DC"]="팟캐스트",
  ["ACTION_BAR_KEYS_F052C010"]="액션 바 키",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="Addon 활성화는 opt-in입니다. ",
@@ -1055,8 +1060,8 @@ L.catalogs["koKR"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="WeakAuras 위치",
  ["WHAT_TO_SYNC_1E12DCAD"]="동기화하는 것",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a를",
-}
-L.catalogs["zhCN"]={
+} end
+factories["zhCN"]=function()return {
  ["ACTIONS_FF8059DC"]="行动",
  ["ACTION_BAR_KEYS_F052C010"]="动作栏密钥",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="Addon活化是选入. ",
@@ -1187,8 +1192,8 @@ L.catalogs["zhCN"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="WeakAuras 职位",
  ["WHAT_TO_SYNC_1E12DCAD"]="怎样同步",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a",
-}
-L.catalogs["zhTW"]={
+} end
+factories["zhTW"]=function()return {
  ["ACTIONS_FF8059DC"]="行動",
  ["ACTION_BAR_KEYS_F052C010"]="動作欄金鑰",
  ["ADDON_ACTIVATION_IS_OPT_IN_B1912885"]="Addon活化是選入. ",
@@ -1319,7 +1324,7 @@ L.catalogs["zhTW"]={
  ["WEAKAURAS_POSITIONS_520BA4D5"]="WeakAuras 職位",
  ["WHAT_TO_SYNC_1E12DCAD"]="怎樣同步",
  ["WOTLK_3_3_5A_54CA0E4E"]="WotLK 3.3.5a",
-}
+} end
 L.englishIndex={
  ["Action bar keys"]="ACTION_BAR_KEYS_F052C010",
  ["Actions"]="ACTIONS_FF8059DC",

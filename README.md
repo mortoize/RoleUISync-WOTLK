@@ -1,3 +1,19 @@
+## Local 0.4.22-RC10 WA cycle-stack work (unpublished)
+
+Reuse one apply-local traversal stack after each completed cycle check. UID/anchor matching, proposed-cycle and128level defenses, trigger ownership, geometry output, refresh ordering and rollback stay unchanged. Current2222own-aura replay keeps2156matches/66existinganchor skips/zerochanges while traversal tables fall2156to1. This is allocation evidence, not native FPS proof.
+
+## Local 0.4.22-RC9 global capture optimization (unpublished)
+
+Reuse an already-owned sanitized global projection during capture/effective normalization. Direct caller stamp still copies, with fresh defaults and independent output. No user aura/DBM/scheduling/schema change. Native speed and raid acceptance remain separate.
+
+## Local 0.4.22-RC8 Ace apply optimization (unpublished)
+
+Internal apply comparison no longer clones/default-expands a current.profile that it never reads. Namespaces/global remain fresh, full public capture and transaction rollback are unchanged, and replaced capture hooks still run. Native speed and raid acceptance remain pending.
+
+## Local 0.4.22-RC7 capture work optimization (unpublished)
+
+Already-owned Ace captures avoid a second deep copy, with the original sanitizing path for unusual metadata. Geometry selection and patching avoid helper calls for scalar/identical values. Profiles, defaults, isolated snapshots, protected WA positions and rollback stay supported. Native performance acceptance is pending.
+
 <div align="center">
 
 # Mortoize's Role UI Sync
@@ -85,3 +101,7 @@ CI checks original Lua 5.1, the explicit TOC/XML/asset manifest and selected beh
 ## Credits and licenses
 
 Original Mortoize code, publication tooling and new artwork use MIT. Inherited code, data, fonts, media and bundled libraries retain their own terms. See [LICENSE](LICENSE) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+### Local performance RC 0.4.22-RC6
+
+This local candidate is not published to GitHub. Install every folder from the installer ZIP, including the optional `RoleUISync_Documentation` folder. Help content loads on first reading; chapter names remain available in the ElvUI tree. All ten languages and saved choices are preserved. Keep existing WTF/SavedVariables. A full client restart discovers the added data folders. Offline checks do not replace native client acceptance.

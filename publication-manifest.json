@@ -11,12 +11,14 @@
     ".gitignore",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
+    "Development/lazy_localization.py",
     "Development/localization.py",
     "Development/publication.py",
     "Development/publish_release.py",
     "Development/test_collection_preferences.py",
     "Development/test_display_labels.py",
     "Development/test_etalon_retention.py",
+    "Development/test_lazy_documentation.py",
     "Development/test_locale_preferences.py",
     "Development/test_localization.py",
     "Development/test_publication.py",
@@ -60,6 +62,8 @@
     "Source/Interface/AddOns/RoleUISync/Util.lua",
     "Source/Interface/AddOns/RoleUISync/WAPositions.lua",
     "Source/Interface/AddOns/RoleUISync/WeakAuras.lua",
+    "Source/Interface/AddOns/RoleUISync_Documentation/GuideData.lua",
+    "Source/Interface/AddOns/RoleUISync_Documentation/RoleUISync_Documentation.toc",
     "Source/OLVASS_EL.txt",
     "TESTING.md",
     "THIRD_PARTY_NOTICES.md",
@@ -146,6 +150,12 @@
     "docs/zhTW/reference-3.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/capture_work_fixture.py",
+    "Development/test_capture_work.py",
+    "Development/test_geometry_work.py",
+    "Development/test_ace_apply_work.py",
+    "Development/test_global_capture_work.py",
+    "Development/test_wa_cycle_work.py"
   ]
 }

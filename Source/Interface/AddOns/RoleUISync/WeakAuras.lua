@@ -201,7 +201,7 @@ function WA.apply(snapshot, noRefresh, options)
     end
     -- Resolve all references before changing geometry. Cycles (including a
     -- proposed anchor back into a child) cannot become partial application.
-    local cycleState={}
+    local cycleState,cycleSeen={},#plan>0 and {} or nil
     local function cyclic(item,seen,level)
         if not item then return false end
         if cycleState[item]~=nil then return cycleState[item] end
@@ -216,7 +216,7 @@ function WA.apply(snapshot, noRefresh, options)
     end
     for _,row in ipairs(plan) do
         local item,entry=row.item,row.entry
-        if cyclic(item,{},0) then stats.skipped=stats.skipped+1;stats.anchorSkipped=stats.anchorSkipped+1
+        if cyclic(item,cycleSeen,0) then stats.skipped=stats.skipped+1;stats.anchorSkipped=stats.anchorSkipped+1
         else
             stats.matched=stats.matched+1
             if entry.uid and item.uid~=entry.uid then stats.byName=stats.byName+1 end

@@ -165,3 +165,28 @@
 !/publication-manifest.json
 !/release-manifest.json
 !/requirements-ci.txt
+
+# Explicit public inputs for the local performance RC.
+!/Development/
+!/Development/lazy_localization.py
+!/Development/test_lazy_documentation.py
+!/Source/
+!/Source/Interface/
+!/Source/Interface/AddOns/
+!/Source/Interface/AddOns/RoleUISync_Documentation/
+!/Source/Interface/AddOns/RoleUISync_Documentation/GuideData.lua
+!/Source/Interface/AddOns/RoleUISync_Documentation/RoleUISync_Documentation.toc
+
+# Portable snapshot ownership and geometry work regressions.
+!/Development/capture_work_fixture.py
+!/Development/test_capture_work.py
+!/Development/test_geometry_work.py
+
+# Portable discarded Ace apply projection regression.
+!/Development/test_ace_apply_work.py
+
+# Portable owned-global projection regression.
+!/Development/test_global_capture_work.py
+
+# Portable WA cycle-stack allocation and identity regressions.
+!/Development/test_wa_cycle_work.py

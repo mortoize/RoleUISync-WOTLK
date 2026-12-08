@@ -1,3 +1,19 @@
+0.4.22-RC10 - helyi, nem publikált WA geometria-allokációcsökkentés
+
+A ciklusvizsgálat minden befejezett bejárás után kiürülő, apply-helyi segédtáblát használ. UID/anchorazonosítás, ciklus- és128szintes védelem, triggerazonosság, frissítési sorrend és teljesrollback megmarad. Saját2222aura replayben2156->1segédtábla, azonosgeometria/2156match/66korábbiskip/0változás/0WA.Add. Ez allokációbizonyíték, nem natívFPSígéret.
+
+0.4.22-RC9 — helyi, nem publikált global-capture javítás
+
+A már önálló és szűrt global-vetület második mélymásolása elmarad a belső capture/effective útban. A közvetlen stamp továbbra másolja a hívó bemenetét. Defaults, style defaults, rollback és minden WA/DBM funkció megmarad. Nincs séma-, ütemezési, hálózati vagy GC-szabályváltozás. Natív gyorsulás külön mérendő.
+
+0.4.22-RC8 — helyi, nem publikált Ace-profiljavítás
+
+A belső apply összehasonlításból kimarad a fel nem használt current.profile mélymásolása és alapérték-bővítése. A namespaces/global friss olvasása, teljes nyilvános capture, callbackek, bemeneti önállóság és teljes tranzakciós rollback megmarad. Nincs aura-, séma-, ütemezési, hálózati vagy GC-szabályváltozás. A natív gyorsulás külön mérendő.
+
+0.4.22-RC7 — helyi, nem publikált teljesítményjelölt
+
+A már önálló Ace-pillanatkép második mélymásolása elmarad; szokatlan metaadatnál az eredeti szűrés marad. A geometriai skalárértékek másolása és az azonos értékek összehasonlítása közvetlen gyors utat kap. A profilok, alapértékek, pozícióvédelem és visszaállítás megmarad. Nincs aura-/triggerkihagyás vagy mentési sémaváltás. A natív gyorsulás még nem igazolt.
+
 RoleUISync 0.4.21-RC1 – 2026-12-06
 
 Aktuális ETALON mellett szerepkörönként 1–5 korábbi, valóban megváltozott verzió (alap: 3). Nincs új tartós teljes karakter-backup. Az egyszeri migráció a Login/Talent change backupokat eltávolítja; a LOCAL állapot, master-kötések, WA-pozícióvédelem és korábbi kézi recovery pontok megmaradnak. Új Recovery választók; visszaállítás új ETALON-revíziót tesz közzé, az élő UI alkalmazása továbbra külön művelet. Import, Undo és védett WA-pozíciómentés is megőrzi az előző ETALON-t. Változatlan CVars/frame-pozíciók nem kérnek fölösleges refresh-t, a kényszerített refresh és UserPlaced-tulajdon megmarad. Opt-in adapterenkénti capture/apply mérés.

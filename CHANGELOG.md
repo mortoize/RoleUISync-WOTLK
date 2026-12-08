@@ -1,3 +1,33 @@
+## 0.4.22-RC10 - local unpublished WA cycle-stack reuse
+
+Avoid per-aura empty traversal tables in WA geometry apply. Preserve identity, cycle/depth guards, errors/reentry, trigger ownership and parent-first refresh. No user aura/WA/DBM business code, schema, scheduling, network or GC policy change.
+
+## 0.4.22-RC9 — local unpublished owned-global fix
+
+- Avoid a second deep copy of already-owned global projections.
+- Keep direct stamp caller isolation, default expansion and style defaults.
+- Add3 portable regressions; no WA/DBM/geometry/GC/network/scheduler changes.
+
+## 0.4.22-RC8 — local unpublished discarded-copy fix
+
+- Avoid the unused current.profile deep copy/default expansion in six generic Ace apply paths.
+- Preserve full rollback capture, native profile callbacks, custom capture overrides and input isolation.
+- Seven portable actual-runtime methods; old RC7 negative and four valid one-change mutants rejected.
+- No aura, persistence schema, scheduling, network or GC policy changes.
+
+## 0.4.22-RC7 — local unpublished work optimization
+
+- Reuse already-owned Ace capture output, preserving unusual-metadata sanitization.
+- Avoid primitive copy calls and identity-equal deep-comparison calls in geometry helpers.
+- Add14 portable actual-runtime regression methods; no user aura/trigger/SV schema changes.
+- Native performance and raid acceptance remain pending.
+
+## 0.4.22-RC6 - 2026-12-07 (local, unpublished)
+
+
+
+Cold startup retains help chapter metadata; complete help bodies load on first read from an optional addon. All ten languages, saved choices, search and EC help remain supported. Message tables instantiate only on first access per locale. Keep all installer folders together.
+
 ## 0.4.22-RC3 — local locale display fix
 
 ## 0.4.22-RC5 — 2026-12-07

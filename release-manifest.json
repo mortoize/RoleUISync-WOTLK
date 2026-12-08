@@ -1,10 +1,11 @@
 {
   "addon": "RoleUISync",
   "repository": "mortoize/RoleUISync-WOTLK",
-  "version": "0.4.22-RC5",
-  "previous_version": "0.4.22-RC4",
+  "version": "0.4.22-RC10",
+  "previous_version": "0.4.22-RC9",
   "roots": [
-    "RoleUISync"
+    "RoleUISync",
+    "RoleUISync_Documentation"
   ],
   "main_toc": "RoleUISync/RoleUISync.toc",
   "version_field": "Version",
@@ -128,7 +129,9 @@
     "RoleUISync/docs/zhTW/overview.md": "docs/zhTW/overview.md",
     "RoleUISync/docs/zhTW/reference-1.md": "docs/zhTW/reference-1.md",
     "RoleUISync/docs/zhTW/reference-2.md": "docs/zhTW/reference-2.md",
-    "RoleUISync/docs/zhTW/reference-3.md": "docs/zhTW/reference-3.md"
+    "RoleUISync/docs/zhTW/reference-3.md": "docs/zhTW/reference-3.md",
+    "RoleUISync_Documentation/GuideData.lua": "Source/Interface/AddOns/RoleUISync_Documentation/GuideData.lua",
+    "RoleUISync_Documentation/RoleUISync_Documentation.toc": "Source/Interface/AddOns/RoleUISync_Documentation/RoleUISync_Documentation.toc"
   },
   "tests": [
     [
@@ -170,6 +173,30 @@
       "Development",
       "-p",
       "test_display_labels.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_lazy_documentation.py"
+    ],
+    [
+      "Development/test_capture_work.py"
+    ],
+    [
+      "Development/test_geometry_work.py"
+    ],
+    [
+      "Development/test_ace_apply_work.py"
+    ],
+    [
+      "Development/test_global_capture_work.py"
+    ],
+    [
+      "Development/test_wa_cycle_work.py"
     ]
   ],
   "ci_dependencies": [
@@ -190,6 +217,6 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "README and visual identity RC for original WoW 3.3.5a.\n\n- Product-specific gold/blue logo and wordmark, with light/dark artwork and local PNG/SVG assets.\n- Centered README header with live CI, prerelease version, client, language, issue and support badges.\n- Short features and quick start, direct installer links, ten-language manual navigation and collapsible folder/developer details.\n- Existing original screenshots, accepted emblems and upstream credits are retained. The complete logo assets accompany the installable documentation.\n\nThis is an RC prerelease. This revision changes documentation, artwork and release-version metadata; gameplay behavior, saved-data schemas and integration ownership are unchanged. Existing localization and searchable EC help are retained. No additional native-client acceptance or live installation is claimed.\n",
-  "previous_local_candidate": "0.4.22-RC2"
+  "release_notes": "Local unpublished RC. Reuse one apply-local empty-on-unwind traversal stack for WA geometry validation instead of allocating per aura. UID/anchor identity, proposed-cycle and128level guards, trigger ownership, rollback and refresh order unchanged. Four portable regressions; native benefit and raid/DC acceptance separate.",
+  "previous_local_candidate": "0.4.22-RC9"
 }

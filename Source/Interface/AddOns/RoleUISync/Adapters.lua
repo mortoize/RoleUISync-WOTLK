@@ -76,8 +76,8 @@ local function styleDefaults(global)
     end
 end
 
-local function effectiveGlobal(value,live)
-    local out=U.copy(value)
+local function effectiveGlobal(value,live,owned)
+    local out=owned and value or U.copy(value)
     local defaults=aceDefaults(live)
     local globalDefaults=defaults and defaults.global
     for _,name in ipairs(elvGlobalFields) do
@@ -88,8 +88,8 @@ local function effectiveGlobal(value,live)
     return out
 end
 
-local function effective(kind,snapshot,live)
-    local out = U.copy(snapshot)
+local function effective(kind,snapshot,live,owned)
+    local out = owned and snapshot or U.copy(snapshot)
     local defaults = aceDefaults(live)
     U.fillDefaults(out.profile,defaults and defaults.profile)
     for name,child in pairs(live and live.children or {}) do
@@ -105,7 +105,7 @@ local function effective(kind,snapshot,live)
         U.fillDefaults(profile,childDefaults and childDefaults.profile)
     end
     if kind == "elv" and out.global then
-        out.global=effectiveGlobal(out.global,live)
+        out.global=effectiveGlobal(out.global,live,true)
     end
     return out
 end
@@ -113,21 +113,26 @@ end
 for adapterName, definition in pairs(aceDefinitions) do
     local kind, def = adapterName, definition
     A[kind] = {}
-    A[kind].capture = function()
+    local function capture(includeProfile)
         local live = def.live()
         if not live or type(live.profile) ~= "table" then return nil end
         local root = _G[def.root]
         local name = live.GetCurrentProfile and live:GetCurrentProfile()
-        local out = { profile = U.copy(live.profile), namespaces = {}, profileName=name }
-        if kind == "skada" then out.profile.inCombat = nil end
+        local nameKind=type(name)
+        local owned=nameKind=="nil" or nameKind=="string" or nameKind=="number" or nameKind=="boolean"
+        local out = { profile = includeProfile and U.copy(live.profile) or nil, namespaces = {}, profileName=name }
+        if includeProfile and kind == "skada" then out.profile.inCombat = nil end
         for key, namespace in pairs(root and root.namespaces or {}) do
+            if type(key)~="string" and type(key)~="number" then owned=false end
             if namespace.profiles and namespace.profiles[name] then out.namespaces[key] = U.copy(namespace.profiles[name]) end
         end
         if kind == "elv" and not NS.splitElvGlobals and engine().global then
             out.global = U.select(engine().global, {"general", "unitframe", "nameplates", "dtbars", "MUI"})
         end
-        return effective(kind,out,live)
+        return effective(kind,out,live,owned)
     end
+    local function fullCapture() return capture(true) end
+    A[kind].capture = fullCapture
     A[kind].stamp = function(snapshot)
         local root = _G[def.root]
         if not root or not snapshot then return end
@@ -177,7 +182,11 @@ for adapterName, definition in pairs(aceDefinitions) do
         snapshot = effective(kind,snapshot,live)
         if kind=="elv"then retainLocalField(snapshot,live,root,"gearLens");retainLocalField(snapshot,live,root,"carboniteRevisited");petPolicy(snapshot);manualNameplates(snapshot);if NS.retainDisplayMovers then NS.retainDisplayMovers(snapshot,live,root) end end
         if kind=="elv" and NS.splitElvGlobals then snapshot.global=nil end
-        local current = A[kind].capture()
+        -- Only namespaces/global are consumed below. Keep full capture for
+        -- rollback/public callers, and preserve externally replaced capture hooks.
+        local current
+        if A[kind].capture == fullCapture then current = capture(false)
+        else current = A[kind].capture() end
         local changed = NS.forceRefresh or not U.equal(live.profile,snapshot.profile) or not U.equal(current and current.namespaces,snapshot.namespaces)
         local globalChanged = kind == "elv" and snapshot.global and (NS.forceRefresh or not U.equal(current and current.global,snapshot.global))
         local previousName = live.GetCurrentProfile and live:GetCurrentProfile()
@@ -218,7 +227,7 @@ A.elvglobal={}
 function A.elvglobal.capture()
     local e=engine()
     if not e or not e.data or not e.global then return nil end
-    return {global=effectiveGlobal(U.select(e.global,elvGlobalFields),e.data)}
+    return {global=effectiveGlobal(U.select(e.global,elvGlobalFields),e.data,true)}
 end
 function A.elvglobal.stamp(snapshot)
     if not ElvDB then return end

@@ -1,5 +1,5 @@
 local _, NS = ...
-NS.version = "0.4.22-RC5"
+NS.version = "0.4.22-RC10"
 _G.RoleUISync = NS
 NS.adapters = {}
 local U = {}
@@ -78,14 +78,21 @@ end
 function U.select(source, fields)
     if type(source) ~= "table" then return nil end
     local out = {}
-    for _, key in ipairs(fields) do out[key] = U.copy(source[key]) end
+    for _, key in ipairs(fields) do
+        local value=source[key]
+        local kind=type(value)
+        if kind=="string" or kind=="number" or kind=="boolean" then out[key]=value
+        elseif kind=="table" then out[key]=U.copy(value)
+        else out[key]=nil end
+    end
     return out
 end
 
 function U.patch(target, source, fields)
     local changed = false
     for _, key in ipairs(fields) do
-        if not U.equal(rawget(target, key), rawget(source, key)) then
+        local currentValue,sourceValue=rawget(target,key),rawget(source,key)
+        if not rawequal(currentValue,sourceValue) and not U.equal(currentValue,sourceValue) then
             changed = true
             if type(source[key]) == "table" and type(rawget(target, key)) == "table" then
                 U.replace(target[key], source[key])
