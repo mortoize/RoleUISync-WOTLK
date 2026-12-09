@@ -1,8 +1,8 @@
 {
   "addon": "RoleUISync",
   "repository": "mortoize/RoleUISync-WOTLK",
-  "version": "0.4.22-RC10",
-  "previous_version": "0.4.22-RC9",
+  "version": "0.4.23",
+  "previous_version": "0.4.22-RC11",
   "roots": [
     "RoleUISync",
     "RoleUISync_Documentation"
@@ -135,6 +135,15 @@
   },
   "tests": [
     [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_release_integration_gate.py"
+    ],
+    [
       "Development/localization.py",
       "--check"
     ],
@@ -197,6 +206,24 @@
     ],
     [
       "Development/test_wa_cycle_work.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_terminology_layout.py"
+    ],
+    [
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "Development",
+      "-p",
+      "test_design_identity.py"
     ]
   ],
   "ci_dependencies": [
@@ -217,6 +244,14 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Local unpublished RC. Reuse one apply-local empty-on-unwind traversal stack for WA geometry validation instead of allocating per aura. UID/anchor identity, proposed-cycle and128level guards, trigger ownership, rollback and refresh order unchanged. Four portable regressions; native benefit and raid/DC acceptance separate.",
-  "previous_local_candidate": "0.4.22-RC9"
+  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "previous_local_candidate": "0.4.22-RC9",
+  "integration": {
+    "required": true,
+    "suite": "Development/release_integration.py",
+    "lock": "Development/integration-lock.json",
+    "architecture": "Development/integration-architecture.json",
+    "selection": "candidate_contracts",
+    "schema": 2
+  }
 }

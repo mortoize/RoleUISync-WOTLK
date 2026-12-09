@@ -411,7 +411,7 @@
     },
     "GEARLENS_ITEM_FILTERS_STAY_CHARACTER_LOCAL_236E97BE": {
       "enUS": "GearLens item filters stay character-local.",
-      "huHU": "A GearLens tárgyszűrői karakterenként külön maradnak.",
+      "huHU": "A GearLens itemszűrői karakterenként külön maradnak.",
       "deDE": "GearLens-Elementfilter bleiben charakterlokal.",
       "frFR": "GearLens filtres d'article restent caractère-local.",
       "esES": "Los filtros de elementos GearLens se mantienen locales.",
@@ -471,7 +471,7 @@
     },
     "HEALER_A491A33C": {
       "enUS": "Healer",
-      "huHU": "Gyógyító",
+      "huHU": "Healer",
       "deDE": "Heiler",
       "frFR": "Guérisseur",
       "esES": "Calentador",
@@ -1251,7 +1251,7 @@
     },
     "TANK_DPS_HEALER_DUAL_TALENT_092D39B8": {
       "enUS": "Tank / DPS  |  Healer  |  Dual Talent",
-      "huHU": "Tank / DPS) 124; Healer) 124; Dual Talent",
+      "huHU": "Tank / DPS  |  Healer  |  Dual Talent",
       "deDE": "Tank / DPS | Heiler | Dual Talent",
       "frFR": "Tank / DPS-Healer",
       "esES": "Tanque / DPS Silencioso Calentador",
@@ -1823,7 +1823,13 @@
     "The language is saved. Reload the interface to refresh already open windows.": "RELOAD",
     "A nyelv mentve. A már megnyitott ablakok frissítéséhez töltsd újra a felületet.": "RELOAD",
     "Use a supported language code outside combat and finish any active operation before changing language.": "LANGUAGE_BUSY",
-    "Támogatott nyelvkódot adj meg, és nyelvváltás előtt fejezd be a harcot vagy az aktív műveletet.": "LANGUAGE_BUSY"
+    "Támogatott nyelvkódot adj meg, és nyelvváltás előtt fejezd be a harcot vagy az aktív műveletet.": "LANGUAGE_BUSY",
+    "A GearLens itemszűrői karakterenként külön maradnak.": "GEARLENS_ITEM_FILTERS_STAY_CHARACTER_LOCAL_236E97BE"
   },
-  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency."
+  "translation_notes": "Existing Hungarian retained. Additional locales use build-time machine translation with protected names, commands and format tokens. Addons and CI have no translation-service dependency.",
+  "reviewed_hungarian": [
+    "GEARLENS_ITEM_FILTERS_STAY_CHARACTER_LOCAL_236E97BE",
+    "HEALER_A491A33C",
+    "TANK_DPS_HEALER_DUAL_TALENT_092D39B8"
+  ]
 }

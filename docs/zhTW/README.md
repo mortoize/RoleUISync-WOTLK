@@ -1,6 +1,6 @@
 # RoleUISync — 繁體中文
 
-> 版本 `0.4.22-RC5` 文件（RC 預先發佈版本）。
+> 版本 `0.4.23` 文件（穩定版本）。
 
 - [安裝和更新](installation.md)
 - [概覽](overview.md)

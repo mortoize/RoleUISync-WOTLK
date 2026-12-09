@@ -1,6 +1,6 @@
 # RoleUISync — English
 
-> Documentation for version `0.4.22-RC5` (RC prerelease).
+> Documentation for version `0.4.23` (stable release).
 
 - [Installation and updates](installation.md)
 - [Overview](overview.md)

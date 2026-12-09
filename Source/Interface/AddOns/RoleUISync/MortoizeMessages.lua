@@ -1,5 +1,6 @@
 -- Generated from docs/messages.json; run Development/localization.py.
 local L=_G["RoleUISync_DocumentationLocale"]
+L.reviewedHungarian={["GEARLENS_ITEM_FILTERS_STAY_CHARACTER_LOCAL_236E97BE"]=true,["HEALER_A491A33C"]=true,["TANK_DPS_HEALER_DUAL_TALENT_092D39B8"]=true}
 local factories={}
 setmetatable(L.catalogs,{__index=function(t,code)
  local build=factories[code];if not build then return end
@@ -173,13 +174,13 @@ factories["huHU"]=function()return {
  ["EXPORT_TEMPLATES_E8D1B5ED"]="Etalonok exportálása",
  ["GEARLENS_DISPLAY_46395DBE"]="GearLens megjelenítés",
  ["GEARLENS_HELP_LANGUAGE_787B0335"]="GearLens súgónyelv",
- ["GEARLENS_ITEM_FILTERS_STAY_CHARACTER_LOCAL_236E97BE"]="A GearLens tárgyszűrői karakterenként külön maradnak.",
+ ["GEARLENS_ITEM_FILTERS_STAY_CHARACTER_LOCAL_236E97BE"]="A GearLens itemszűrői karakterenként külön maradnak.",
  ["GENERAL_KEYBINDINGS_7A5060AD"]="Általános keybindingek",
  ["GLOBAL_ADDON_DATA_IS_SHARED_OWN_UI_ISOLATES_THE_MANA_D441ACF3"]="Az addonok közös adatai megmaradnak. A Saját UI a kezelt megjelenést választja külön, az auralogikát és raid-note-okat nem.",
  ["GUIDE"]="Útmutató",
  ["GUILDDKP_DISPLAY_FC82042D"]="GuildDKP megjelenítés",
  ["GUILD_ROSTER_MANAGER_SETTINGS_06359816"]="Guild Roster Manager beállítások",
- ["HEALER_A491A33C"]="Gyógyító",
+ ["HEALER_A491A33C"]="Healer",
  ["HELP"]="Súgó",
  ["IMPORT_TEMPLATES_243230AF"]="Etalonok importálása",
  ["INSPECTDATA_SETTINGS_5E59CD67"]="InspectData beállítások",
@@ -255,7 +256,7 @@ factories["huHU"]=function()return {
  ["TALENT_1_73418320"]="Első talent",
  ["TALENT_2_D0BA2F28"]="Második talent",
  ["TANK_DPS_B1BA68DC"]="Tank / DPS",
- ["TANK_DPS_HEALER_DUAL_TALENT_092D39B8"]="Tank / DPS) 124; Healer) 124; Dual Talent",
+ ["TANK_DPS_HEALER_DUAL_TALENT_092D39B8"]="Tank / DPS  |  Healer  |  Dual Talent",
  ["UNDO_LAST_IMPORT_85334FDD"]="Utolsó import visszavonása",
  ["UNDO_WA_RESTORE_CF5987F9"]="Visszaállítás visszavonása",
  ["USE_CURRENT_CHARACTER_TALENT_B52B2D8E"]="Ez a karakter és az aktív talent",
@@ -1458,6 +1459,7 @@ L.englishIndex={
  ["talents changed"]="TALENTS_CHANGED_66A8405C",
 }
 L.sourceIndex={
+ ["A GearLens itemszűrői karakterenként külön maradnak."]="GEARLENS_ITEM_FILTERS_STAY_CHARACTER_LOCAL_236E97BE",
  ["A GearLens tárgyszűrői karakterenként külön maradnak."]="GEARLENS_ITEM_FILTERS_STAY_CHARACTER_LOCAL_236E97BE",
  ["A WeakAuras nincs betöltve."]="WEAKAURAS_IS_NOT_LOADED_37C8428B",
  ["A global/character mód megmarad. Az etalont az Etalon mentése frissíti."]="KEYBINDINGS_KEEP_GLOBAL_CHARACTER_SCOPE_PUBLISH_CHAN_DB171F9D",

@@ -1,6 +1,6 @@
 # RoleUISync — 한국어
 
-> 버전 `0.4.22-RC5` 문서 (RC 사전 출시 버전).
+> 버전 `0.4.23` 문서 (정식 릴리스).
 
 - [설치 및 업데이트](installation.md)
 - [- 연혁](overview.md)

@@ -67,7 +67,7 @@ local HU={
  ["Carbonite positions"]="Carbonite ablakpozíciók",["Carbonite Revisited settings"]="Carbonite Revisited beállítások",["Saved positions"]="Mentett pozíciók",
  ["No protected WA positions yet"]="Még nincs külön WA-pozíciómentés",
  ["Only the master saves role positions. Imports cannot overwrite this save."]="A szerepkör pozícióit a master mentheti. Az import nem írja felül ezt a mentést.",
- ["GearLens item filters stay character-local."]="A GearLens tárgyszűrői karakterenként külön maradnak.",
+ ["GearLens item filters stay character-local."]="A GearLens itemszűrői karakterenként külön maradnak.",
  ["Character / Realm"]="Karakter / Realm",["Master character"]="Master karakter",["Navigation"]="Beállítások",["Appearance"]="Megjelenés",["Recovery points"]="Visszaállítási pontok",["Recent activity"]="Legutóbbi események",
  ["Apply at login and talent switch"]="Betöltés belépéskor és talentváltáskor",["Save own UI"]="Saját UI mentése",["Tank / DPS"]="Tank / DPS",["Healer"]="Healer",["Own UI"]="Saját UI",["Common"]="Közös",["By role"]="Szerepkör szerint",["Own / off"]="Saját / kikapcsolva",
  ["Talent 1"]="Első talent",["Talent 2"]="Második talent",["Select a character"]="Válassz karaktert",["Set source"]="Master beállítása",["Use current character + talent"]="Ez a karakter és az aktív talent",
@@ -121,6 +121,7 @@ end
 local function button(parent,label,x,y,width,action,primary)
     local b=makeFrame("Button",nil,parent,"UIPanelButtonTemplate")
     b:SetPoint("TOPLEFT",x,y);b:SetWidth(width or 150);b:SetHeight(28);b:SetText(tr(label));T.button(b,primary)
+    local L=_G["RoleUISync_DocumentationLocale"];if L then L:FitButton(b)end
     b:SetScript("OnClick",action);return b
 end
 local function check(parent,label,x,y,value,action)

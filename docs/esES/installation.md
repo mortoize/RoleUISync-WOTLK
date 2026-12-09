@@ -7,6 +7,7 @@ Cierra WoW por completo. Extrae todas las carpetas indicadas abajo directamente 
 Carpetas de los addons:
 
 - `RoleUISync`
+- `RoleUISync_Documentation`
 
 Retrocede GuardarVariables con el cliente cerrado antes de una actualización. Principales variables almacenadas: RoleUISyncDB, RoleUISyncCharDB. Preserve carpetas de módulos y configuraciones antiguas; no sobreescribir WTF con los archivos de otra persona.
 
