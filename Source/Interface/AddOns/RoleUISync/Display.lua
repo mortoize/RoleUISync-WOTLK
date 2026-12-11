@@ -1,4 +1,8 @@
 local _,NS=...
+local preparation=NS.preferencePreparation
+local function applyValidation(adapter,snapshot)
+    return preparation and preparation.validate(adapter,snapshot) or adapter.validate(snapshot)
+end
 local U,P,A=NS.U,NS.preferences,NS.adapters
 local B,N="boolean","number"
 local function profile()
@@ -19,17 +23,12 @@ local function withMovers(settings,group,writing)
     if p and writing then p.movers=p.movers or {} end
     return {settings=settings,movers=p and p.movers,display=group}
 end
--- Generic ElvUI profiles must not bypass an addon's Own/Common/Role policy.
-function NS.retainDisplayMovers(snapshot,live,root)
-    if NS.restoringElvRollback then return end
-    -- Preserve the actual local geometry before switching profiles. A cached target
-    -- profile can predate these panels; the dedicated adapter applies its own snapshot next.
-    local current=live and live.profile and live.profile.movers or {}
-    snapshot.profile.movers=snapshot.profile.movers or {}
-    for name in pairs(owned) do snapshot.profile.movers[name]=current[name] end
-end
+-- Generic Elv profiles preserve actual local geometry before switching;
+-- dedicated adapters apply their Own/Common/Role policy afterwards.
+NS.installDisplayMoverRetention(owned)
 local function extend(id,schema,roots,guard)
     local adapter=A[id]
+    local prepared=preparation and preparation.enabled(id)
     local validate,capture,apply=adapter.validate,adapter.capture,adapter.apply
     adapter.validate=function(snapshot)
         local clean=validate and validate(snapshot) or U.copy(snapshot)
@@ -42,7 +41,7 @@ local function extend(id,schema,roots,guard)
         return value
     end
     adapter.apply=function(snapshot)
-        local desired=adapter.validate(snapshot)
+        local desired=prepared and applyValidation(adapter,snapshot) or adapter.validate(snapshot)
         local live=roots(false)
         local before=live and P.select(live,schema,id.." display")
         local different=live and desired.layout and not P.equal(before,desired.layout)

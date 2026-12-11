@@ -1,5 +1,6 @@
 local _,NS=...
 local P,U=NS.preferences,NS.U
+local preparation=NS.preferencePreparation
 local names={raidcooldowns="Mortoizes_RaidCooldowns",auctions="Mortoizes_Auctions",revisited="ElvUI_CarboniteRevisited",raidfails="Mortoizes_RaidFails",deathroll="DeathRollMate",inspectdata="ElvUI_InspectData",playeralias="ElvUI_PlayerAlias",gearlenslanguage="ElvUI_GearLens",grm="ElvUI_GRM",guilddkp="ElvUI_GuildDKP",raidhelper="Mortoizes_RaidHelper"}
 local supported={auto=true,enUS=true,huHU=true,deDE=true,frFR=true,esES=true,esMX=true,ruRU=true,koKR=true,zhCN=true,zhTW=true}
 for id,addon in pairs(names)do
@@ -20,6 +21,8 @@ for id,addon in pairs(names)do
    if value and L then value.interfaceLanguage=L.Selection and L:Selection()or L.getSelection and L.getSelection()or"auto"end
    return value
   end
+  local prepared=preparation and preparation.enabled(id)
+  local innerApply=prepared and preparation.bind(adapter,apply) or apply
   adapter.apply=function(snapshot)
    local desired=adapter.validate(snapshot);local L=locale();local selection=desired.interfaceLanguage
    local current=L and(L.Selection and L:Selection()or L.getSelection and L.getSelection())
@@ -28,7 +31,7 @@ for id,addon in pairs(names)do
    if change and U.combat()then error("Leave combat before applying addon preferences.")end
    if change and L.canChange and not L.canChange()then error("Finish the active addon operation before changing language.")end
    if change and adapter.canApply then adapter.canApply()end
-   local changed=apply(snapshot)
+   local changed=innerApply(snapshot)
    if change then
     if L.SetSelection then L:SetSelection(selection)
     elseif L.setSelection then L.setSelection(selection)end
@@ -36,5 +39,7 @@ for id,addon in pairs(names)do
    end
    return changed
   end
+  if prepared then preparation.seal(adapter,id) end
  end
 end
+NS.preferencePreparation=nil

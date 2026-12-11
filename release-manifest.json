@@ -1,8 +1,8 @@
 {
   "addon": "RoleUISync",
   "repository": "mortoize/RoleUISync-WOTLK",
-  "version": "0.4.23",
-  "previous_version": "0.4.22-RC11",
+  "version": "0.4.24-RC1",
+  "previous_version": "0.4.23",
   "roots": [
     "RoleUISync",
     "RoleUISync_Documentation"
@@ -224,6 +224,30 @@
       "Development",
       "-p",
       "test_design_identity.py"
+    ],
+    [
+      "Development/test_import_checksum_work.py"
+    ],
+    [
+      "Development/test_omen_preparation_work.py"
+    ],
+    [
+      "Development/test_ace_preparation_work.py"
+    ],
+    [
+      "Development/test_elv_preparation_work.py"
+    ],
+    [
+      "Development/test_preference_chain_work.py"
+    ],
+    [
+      "Development/test_multi_preference_work.py"
+    ],
+    [
+      "Development/test_preference_freshness_work.py"
+    ],
+    [
+      "Development/test_ace_defaults_freshness_work.py"
     ]
   ],
   "ci_dependencies": [
@@ -244,7 +268,7 @@
     }
   ],
   "dependency_addons": [],
-  "release_notes": "Stable release of the latest maintained original-WotLK candidate, including the reviewed functionality and interoperability repairs, complete installation folder lists and current ten-language documentation. API/capability/data schemas remain independently versioned; matching addon release numbers are not required. Offline checks and native client acceptance remain separate.",
+  "release_notes": "Reduces repeated capture/checksum/geometry and own preference preparation work. Guarded ElvUI copy-on-write and explicit fallback retain native callback order, mutable Ace defaults and rollback behavior. RC release of the previously installed performance candidate PerformanceS15_20261210_1. The user reports a game test without errors. Quantitative native performance and full raid/combat/server acceptance are separate; no blanket FPS or CPU improvement is claimed.",
   "previous_local_candidate": "0.4.22-RC9",
   "integration": {
     "required": true,

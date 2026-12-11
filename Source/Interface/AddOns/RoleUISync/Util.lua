@@ -1,5 +1,5 @@
 local _, NS = ...
-NS.version = "0.4.23"
+NS.version = "0.4.24-RC1"
 _G.RoleUISync = NS
 NS.adapters = {}
 local U = {}
@@ -264,4 +264,50 @@ function P.patch(target, before, after)
             P.patch(target[key], before[key] or {}, value)
         else target[key] = value end
     end
+end
+
+-- Construction-only installer. Apply helpers retain these private closures;
+-- the installer is consumed after the final preference wrapper is installed.
+do
+    local active,sealed=nil,{}
+    local enabled={raidcooldowns=true,auctions=true,revisited=true,deathroll=true,playeralias=true,gearlenslanguage=true,grm=true,guilddkp=true,raidhelper=true}
+    local operations={U={copy=U.copy,select=U.select,patch=U.patch,replace=U.replace,equal=U.equal,combat=U.combat},
+        P={select=P.select,patch=P.patch,equal=P.equal}}
+    local function stable(adapter,expected)
+        if NS.adapters[expected.id]~=adapter or adapter.validate~=expected.validate or adapter.capture~=expected.capture or adapter.apply~=expected.apply
+            or adapter.canApply~=expected.canApply or expected.id=="raidcooldowns" and NS.guardRaidCooldowns~=expected.guard then return false end
+        for key,value in pairs(operations.U) do if U[key]~=value then return false end end
+        for key,value in pairs(operations.P) do if P[key]~=value then return false end end
+        return true
+    end
+    local preparation={}
+    function preparation.enabled(id)return enabled[id]==true end
+    function preparation.validate(adapter,snapshot)
+        local context=active
+        if context and context.adapter==adapter and snapshot==context.desired and stable(adapter,context.expected) then
+            return context.desired
+        end
+        return adapter.validate(snapshot)
+    end
+    function preparation.bind(adapter,apply)
+        return function(snapshot)
+            local expected=sealed[adapter]
+            if not expected or not stable(adapter,expected) then return apply(snapshot) end
+            -- Locale availability/callback reads have already happened. Validate
+            -- its original input here, at the first inner apply boundary.
+            local desired=adapter.validate(snapshot)
+            if not stable(adapter,expected) then return apply(snapshot) end
+            local previous=active
+            active={adapter=adapter,desired=desired,expected=expected}
+            local ok,result=pcall(apply,desired)
+            active=previous
+            if not ok then error(result,0) end
+            return result
+        end
+    end
+    function preparation.seal(adapter,id)
+        sealed[adapter]={id=id or "raidcooldowns",validate=adapter.validate,capture=adapter.capture,apply=adapter.apply,
+            canApply=adapter.canApply,guard=NS.guardRaidCooldowns}
+    end
+    NS.preferencePreparation=preparation
 end

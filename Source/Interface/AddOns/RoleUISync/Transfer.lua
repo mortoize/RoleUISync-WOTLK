@@ -34,10 +34,12 @@ function T.decode(text)
     if type(text)~="string" or #text>MAX_BYTES+64 then error("Invalid import size.") end
     text=text:match("^%s*(.*)$")
     local sum,payload=text:match("^RUI1:(%x%x%x%x%x%x%x%x):(.*)$")
-    if payload and checksum(payload)~=sum:lower() then
+    local valid=payload and checksum(payload)==sum:lower()
+    if payload and not valid then
         text=text:match("^(.-)%s*$");sum,payload=text:match("^RUI1:(%x%x%x%x%x%x%x%x):(.*)$")
+        valid=payload and checksum(payload)==sum:lower()
     end
-    if not payload or checksum(payload)~=sum:lower() then error("Invalid Role UI Sync code or checksum.") end
+    if not valid then error("Invalid Role UI Sync code or checksum.") end
     local pos,nodes=1,0
     local function length()
         local stop=payload:find(":",pos,true)

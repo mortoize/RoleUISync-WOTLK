@@ -1,4 +1,8 @@
 local _, NS = ...
+local preparation=NS.preferencePreparation
+local function applyValidation(adapter,snapshot)
+    return preparation and preparation.validate(adapter,snapshot) or adapter.validate(snapshot)
+end
 local U, A = NS.U, NS.adapters
 
 local P = NS.preferences
@@ -91,7 +95,7 @@ function A.raidcooldowns.capture()
 end
 function A.raidcooldowns.apply(snapshot)
     local m=raid();if not m then return false end
-    local value=A.raidcooldowns.validate(snapshot)
+    local value=applyValidation(A.raidcooldowns,snapshot)
     local before=A.raidcooldowns.capture()
     -- Only compare sections the source actually captured.
     local same=true
@@ -134,7 +138,7 @@ function A.auctions.capture()
 end
 function A.auctions.apply(snapshot)
     local m=auctions();if not m then return false end
-    local value=A.auctions.validate(snapshot)
+    local value=applyValidation(A.auctions,snapshot)
     local before=A.auctions.capture()
     local workshopChanged=value.workshop and not P.equal(before.workshop,value.workshop)
     if not workshopChanged and U.equal(before.settings,value.settings) then return false end

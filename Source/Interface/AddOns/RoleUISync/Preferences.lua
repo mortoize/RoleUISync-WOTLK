@@ -1,5 +1,9 @@
 local _, NS = ...
 local U = NS.U
+local preparation=NS.preferencePreparation
+local function applyValidation(adapter,snapshot)
+    return preparation and preparation.validate(adapter,snapshot) or adapter.validate(snapshot)
+end
 local P = NS.preferences
 local anchor = P.enum("TOPLEFT TOP TOPRIGHT LEFT CENTER RIGHT BOTTOMLEFT BOTTOM BOTTOMRIGHT")
 P.anchor = anchor
@@ -8,6 +12,7 @@ local positive = function(value) return type(value) == "number" and value > 0 en
 
 local function register(id, schema, roots, guard, check)
     local adapter = {}
+    local prepared=preparation and preparation.enabled(id)
     NS.adapters[id] = adapter
     adapter.canApply=function() if guard then guard() end end
     function adapter.validate(snapshot)
@@ -22,7 +27,7 @@ local function register(id, schema, roots, guard, check)
     function adapter.apply(snapshot)
         local live = roots()
         if not live then return false end
-        local desired = adapter.validate(snapshot)
+        local desired = prepared and applyValidation(adapter,snapshot) or adapter.validate(snapshot)
         local before = adapter.validate(live)
         local changed = false
         for group, value in pairs(desired) do

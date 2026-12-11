@@ -1,4 +1,8 @@
 local _,NS=...
+local preparation=NS.preferencePreparation
+local function applyValidation(adapter,snapshot)
+    return preparation and preparation.validate(adapter,snapshot) or adapter.validate(snapshot)
+end
 local U,P,A=NS.U,NS.preferences,NS.adapters
 local B,N="boolean","number"
 local function profile()
@@ -10,6 +14,7 @@ end
 -- which were absent before apply without removing native/private siblings.
 local function extend(id,schema,roots,guard)
     local adapter=A[id]
+    local prepared=preparation and preparation.enabled(id)
     local validate,capture,apply=adapter.validate,adapter.capture,adapter.apply
     adapter.validate=function(snapshot)
         local clean=validate(snapshot)
@@ -25,7 +30,7 @@ local function extend(id,schema,roots,guard)
         return value
     end
     adapter.apply=function(snapshot)
-        local desired=adapter.validate(snapshot)
+        local desired=prepared and applyValidation(adapter,snapshot) or adapter.validate(snapshot)
         local live=roots(false)
         local before=live and P.select(live,schema,id.." preferences")
         local different=live and desired.preferencesV1 and not P.equal(before,desired.preferencesV1)

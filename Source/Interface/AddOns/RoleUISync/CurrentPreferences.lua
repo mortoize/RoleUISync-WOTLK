@@ -1,4 +1,8 @@
 local _,NS=...
+local preparation=NS.preferencePreparation
+local function applyValidation(adapter,snapshot)
+    return preparation and preparation.validate(adapter,snapshot) or adapter.validate(snapshot)
+end
 local U,P,A=NS.U,NS.preferences,NS.adapters
 local function profile()
     local e=ElvUI and ElvUI[1]
@@ -9,6 +13,7 @@ end
 local function extend(id,schema,roots,guard,refresh,generation)
     generation=generation or "preferencesV3"
     local adapter=A[id]
+    local prepared=preparation and preparation.enabled(id)
     local validate,capture,apply=adapter.validate,adapter.capture,adapter.apply
     adapter.validate=function(snapshot)
         local clean=validate(snapshot)
@@ -21,7 +26,7 @@ local function extend(id,schema,roots,guard,refresh,generation)
         return value
     end
     adapter.apply=function(snapshot)
-        local desired=adapter.validate(snapshot);local live=roots()
+        local desired=prepared and applyValidation(adapter,snapshot) or adapter.validate(snapshot);local live=roots()
         local before=live and P.select(live,schema,id.." current preferences")
         local different=live and desired[generation]~=nil and not P.equal(before,desired[generation])
         if different then

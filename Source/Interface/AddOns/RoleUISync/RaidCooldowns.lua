@@ -1,4 +1,8 @@
 local _,NS=...
+local preparation=NS.preferencePreparation
+local function applyValidation(adapter,snapshot)
+    return preparation and preparation.validate(adapter,snapshot) or adapter.validate(snapshot)
+end
 local U,P=NS.U,NS.preferences
 local adapter=NS.adapters.raidcooldowns
 local validate,capture,apply=adapter.validate,adapter.capture,adapter.apply
@@ -77,7 +81,7 @@ end
 NS.guardRaidCooldowns=guard
 function adapter.apply(snapshot)
     local live=roots(false);if not live then return false end
-    local desired=adapter.validate(snapshot);local before=adapter.capture()
+    local desired=applyValidation(adapter,snapshot);local before=adapter.capture()
     local different=false
     for key,value in pairs(desired) do if not P.equal(before[key],value) then different=true end end
     if different then

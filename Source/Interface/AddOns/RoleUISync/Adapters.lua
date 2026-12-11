@@ -11,6 +11,21 @@ local aceDefinitions = {
 }
 NS.aceDefinitions = aceDefinitions
 local elvGlobalFields = {"general", "unitframe", "nameplates", "dtbars", "MUI"}
+local elvPolicyFields = {"gearLens", "carboniteRevisited", "actionbar", "nameplates", "movers"}
+local displayMoverRetention
+
+-- Display supplies its private, incrementally built mover set once at load.
+-- Keep the built-in function identity private; custom hooks use full copying.
+function NS.installDisplayMoverRetention(owned)
+    displayMoverRetention = function(snapshot,live,root)
+        if NS.restoringElvRollback then return end
+        local current=live and live.profile and live.profile.movers or {}
+        snapshot.profile.movers=snapshot.profile.movers or {}
+        for name in pairs(owned) do snapshot.profile.movers[name]=current[name] end
+    end
+    NS.retainDisplayMovers=displayMoverRetention
+    NS.installDisplayMoverRetention=nil
+end
 local function retainLocalField(snapshot,live,root,field)
     local own
     local current=live and live.GetCurrentProfile and live:GetCurrentProfile()
@@ -48,6 +63,15 @@ local function manualNameplates(snapshot)
     snapshot.profile.nameplates=snapshot.profile.nameplates or {}
     snapshot.profile.nameplates.showEnemyCombat="DISABLED"
     snapshot.profile.nameplates.showFriendlyCombat="DISABLED"
+end
+
+local function elvPolicies(snapshot,live,root)
+    retainLocalField(snapshot,live,root,"gearLens")
+    retainLocalField(snapshot,live,root,"carboniteRevisited")
+    petPolicy(snapshot)
+    manualNameplates(snapshot)
+    if NS.retainDisplayMovers then NS.retainDisplayMovers(snapshot,live,root) end
+    if NS.splitElvGlobals then snapshot.global=nil end
 end
 
 local rememberedDefaults = setmetatable({}, {__mode="k"})
@@ -110,8 +134,45 @@ local function effective(kind,snapshot,live,owned)
     return out
 end
 
+-- The first effective snapshot is already owned and normalized. Share only
+-- untouched profile branches; both policy passes still run on isolated fields.
+local function elvStampCopy(snapshot,live)
+    local out=U.shallow(snapshot)
+    out.profile=U.shallow(snapshot.profile)
+    for _,field in ipairs(elvPolicyFields) do out.profile[field]=U.copy(snapshot.profile[field]) end
+    out.namespaces=U.copy(snapshot.namespaces)
+    out.global=U.copy(snapshot.global)
+    return effective("elv",out,live,true)
+end
+
+-- Transaction-local defaults identity; shared helpers allocate no per-adapter cache.
+local function preparationContext(live)
+    local defaults=aceDefaults(live)
+    local context={defaults=defaults,profile=defaults and defaults.profile,children=live.children,entries={}}
+    for name,child in pairs(live.children or {}) do
+        if type(name)~="string" and type(name)~="number" then return nil end
+        local d=aceDefaults(child)
+        context.entries[name]={child=child,defaults=d,profile=d and d.profile}
+    end
+    return context
+end
+local function samePreparation(context,live)
+    local defaults=aceDefaults(live)
+    if not context or context.defaults~=defaults or context.profile~=(defaults and defaults.profile)
+        or context.children~=live.children then return false end
+    for name,child in pairs(live.children or {}) do
+        local entry=context.entries[name];local d=aceDefaults(child)
+        if not entry or entry.child~=child or entry.defaults~=d or entry.profile~=(d and d.profile) then return false end
+    end
+    for name in pairs(context.entries) do if not (live.children or {})[name] then return false end end
+    return true
+end
+
 for adapterName, definition in pairs(aceDefinitions) do
     local kind, def = adapterName, definition
+    -- Non-Elv stamp must normalize again: native getters can change defaults
+    -- in place, and callbacks observe staged namespaces before AceDB hydration.
+    local preparedApply = kind=="elv"
     A[kind] = {}
     local function capture(includeProfile)
         local live = def.live()
@@ -133,13 +194,9 @@ for adapterName, definition in pairs(aceDefinitions) do
     end
     local function fullCapture() return capture(true) end
     A[kind].capture = fullCapture
-    A[kind].stamp = function(snapshot)
-        local root = _G[def.root]
-        if not root or not snapshot then return end
-        local live = def.live()
-        snapshot = effective(kind,snapshot,live)
-        if kind=="elv"then retainLocalField(snapshot,live,root,"gearLens");retainLocalField(snapshot,live,root,"carboniteRevisited");petPolicy(snapshot);manualNameplates(snapshot);if NS.retainDisplayMovers then NS.retainDisplayMovers(snapshot,live,root) end end
-        if kind=="elv" and NS.splitElvGlobals then snapshot.global=nil end
+    -- Private writer: only a reviewed adapter's owned, effective snapshot may enter
+    -- directly. Public stamp still copies and expands defaults independently.
+    local function stampPrepared(snapshot,root,live)
         root.profiles = root.profiles or {}
         root.profileKeys = root.profileKeys or {}
         local target = root.profiles[NS.profile]
@@ -172,6 +229,15 @@ for adapterName, definition in pairs(aceDefinitions) do
             styleDefaults(root.global)
         end
     end
+    local function fullStamp(snapshot)
+        local root = _G[def.root]
+        if not root or not snapshot then return end
+        local live = def.live()
+        snapshot = effective(kind,snapshot,live)
+        if kind=="elv" then elvPolicies(snapshot,live,root) end
+        stampPrepared(snapshot,root,live)
+    end
+    A[kind].stamp = fullStamp
     A[kind].apply = function(snapshot)
         local root, live = _G[def.root], def.live()
         if not root or not live or not snapshot then return false end
@@ -179,9 +245,14 @@ for adapterName, definition in pairs(aceDefinitions) do
             local char=U.character();char.previousDualSpec=char.previousDualSpec or {};char.previousDualSpec[kind]=true
             live:SetDualSpecEnabled(false)
         end
+        local preparation
+        if preparedApply and A[kind].capture==fullCapture and A[kind].stamp==fullStamp
+            and (kind~="elv" or not NS.retainDisplayMovers or NS.retainDisplayMovers==displayMoverRetention) then
+            preparation=preparationContext(live)
+            if preparation and kind=="elv" then preparation.moverHook=NS.retainDisplayMovers end
+        end
         snapshot = effective(kind,snapshot,live)
-        if kind=="elv"then retainLocalField(snapshot,live,root,"gearLens");retainLocalField(snapshot,live,root,"carboniteRevisited");petPolicy(snapshot);manualNameplates(snapshot);if NS.retainDisplayMovers then NS.retainDisplayMovers(snapshot,live,root) end end
-        if kind=="elv" and NS.splitElvGlobals then snapshot.global=nil end
+        if kind=="elv" then elvPolicies(snapshot,live,root) end
         -- Only namespaces/global are consumed below. Keep full capture for
         -- rollback/public callers, and preserve externally replaced capture hooks.
         local current
@@ -190,7 +261,15 @@ for adapterName, definition in pairs(aceDefinitions) do
         local changed = NS.forceRefresh or not U.equal(live.profile,snapshot.profile) or not U.equal(current and current.namespaces,snapshot.namespaces)
         local globalChanged = kind == "elv" and snapshot.global and (NS.forceRefresh or not U.equal(current and current.global,snapshot.global))
         local previousName = live.GetCurrentProfile and live:GetCurrentProfile()
-        A[kind].stamp(snapshot)
+        if preparation and A[kind].capture==fullCapture and A[kind].stamp==fullStamp
+            and _G[def.root]==root and def.live()==live and samePreparation(preparation,live)
+            and (kind~="elv" or NS.retainDisplayMovers==preparation.moverHook) then
+            local stamped=elvStampCopy(snapshot,live)
+            elvPolicies(stamped,live,root)
+            stampPrepared(stamped,root,live)
+        else
+            A[kind].stamp(snapshot)
+        end
         if previousName ~= NS.profile and live.SetProfile then
             live:SetProfile(NS.profile)
         elseif changed and live.profile then
