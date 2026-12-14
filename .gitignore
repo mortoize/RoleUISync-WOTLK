@@ -224,3 +224,7 @@
 !Development/test_preference_freshness_work.py
 
 !Development/test_ace_defaults_freshness_work.py
+
+# Mandatory shared Lua 5.1/LuaJIT compatibility checks.
+!/Development/lua_compat.py
+!/Development/test_lua_compat.py
