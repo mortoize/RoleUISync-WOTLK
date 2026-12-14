@@ -1,6 +1,6 @@
 # RoleUISync — Deutsch
 
-> Dokumentation für Version `0.4.24-RC1` (RC-Vorabversion).
+> Dokumentation für Version `0.4.24-RC2` (RC-Vorabversion).
 
 - [Installation und Aktualisierungen](installation.md)
 - [Übersicht](overview.md)
