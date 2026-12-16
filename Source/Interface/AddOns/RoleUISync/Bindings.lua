@@ -6,12 +6,13 @@ local function add(command)
 end
 -- Normal action slots, including ElvUI 6.09's extra sixth bar. The pet,
 -- stance, movement and direct spell/macro bindings are independent of these.
-for _,prefix in ipairs({"ACTIONBUTTON", "MULTIACTIONBAR1BUTTON", "MULTIACTIONBAR2BUTTON", "MULTIACTIONBAR3BUTTON", "MULTIACTIONBAR4BUTTON", "ELVUIBAR6BUTTON"}) do
+for _,prefix in ipairs({"ACTIONBUTTON", "MULTIACTIONBAR1BUTTON", "MULTIACTIONBAR2BUTTON", "MULTIACTIONBAR3BUTTON", "MULTIACTIONBAR4BUTTON", "ELVUIBAR2BUTTON","ELVUIBAR7BUTTON","ELVUIBAR8BUTTON","ELVUIBAR9BUTTON","ELVUIBAR10BUTTON"}) do
     for button=1,12 do add(prefix .. button) end
 end
 for bar=1,10 do
     for button=1,12 do add("CLICK ElvUI_Bar" .. bar .. "Button" .. button .. ":LeftButton") end
 end
+for i=1,12 do allowed["ELVUIBAR6BUTTON"..i]=true;for b=7,10 do allowed["EXTRABAR"..b.."BUTTON"..i]=true end end
 NS.bindingAllowed=allowed
 local B={};NS.BindingSync=B
 
@@ -41,7 +42,7 @@ function B.validate(snapshot,general)
     if type(snapshot)~="table" or type(snapshot.commands)~="table" or (general and snapshot.version~=1) then
         error("Invalid keybinding snapshot.")
     end
-    local out={commands={},count=0};if general then out.version=1 end
+    local out={commands={},count=0};if general then out.version=1 else out.uiFamily=snapshot.uiFamily end
     local used,entries={},0
     for command,keys in pairs(snapshot.commands) do
         entries=entries+1
@@ -119,7 +120,7 @@ end
 A.bindings = {}
 function A.bindings.capture()
     if not apiReady() then return nil end
-    local out = {commands={},count=0,keymap={},bindingSet=GetCurrentBindingSet()}
+    local out = {commands={},count=0,keymap={},bindingSet=GetCurrentBindingSet(),uiFamily="elvui7"}
     -- Kept only in local/recovery snapshots, never in shared templates/exports.
     -- This lets an action key displaced by another role recover its previous
     -- non-action command without changing unrelated movement/menu bindings.

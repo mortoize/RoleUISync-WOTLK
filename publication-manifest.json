@@ -10,6 +10,7 @@
     ".github/workflows/release.yml",
     ".gitignore",
     "CHANGELOG.md",
+    "COMPATIBILITY.md",
     "CONTRIBUTING.md",
     "Development/IntegrationFixtures/integration_libstub.lua",
     "Development/IntegrationFixtures/integration_mrc335.lua",
@@ -73,6 +74,7 @@
     "Source/Interface/AddOns/RoleUISync/CurrentPreferences.lua",
     "Source/Interface/AddOns/RoleUISync/Data.lua",
     "Source/Interface/AddOns/RoleUISync/Display.lua",
+    "Source/Interface/AddOns/RoleUISync/ElvUI7.lua",
     "Source/Interface/AddOns/RoleUISync/LocalizationPreferences.lua",
     "Source/Interface/AddOns/RoleUISync/Mortoize.lua",
     "Source/Interface/AddOns/RoleUISync/MortoizeGuide.lua",
@@ -184,6 +186,8 @@
     "docs/zhTW/reference-3.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt"
+    "requirements-ci.txt",
+    "Development/elvui7_gate.py",
+    "Development/test_elvui7_transaction.py"
   ]
 }

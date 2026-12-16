@@ -10,7 +10,19 @@ local aceDefinitions = {
     merfin = { root = "MerfinPlusSaved", live = function() local a=U.aceAddon("MerfinPlus"); return a and a.db end },
 }
 NS.aceDefinitions = aceDefinitions
-local elvGlobalFields = {"general", "unitframe", "nameplates", "dtbars", "MUI"}
+local elvGlobalFields = {"general","unitframe","nameplates","dtbars","MUI"}
+local function selectedGlobal(value)
+ local out=U.select(value,elvGlobalFields)
+ if value and value.datatexts then out.datatexts=U.select(value.datatexts,{"customPanels","settings","customCurrencies"})end
+ return out
+end
+local function patchGlobal(target,value)
+ U.patch(target,value,elvGlobalFields)
+ if value.datatexts then
+  target.datatexts=target.datatexts or{}
+  U.patch(target.datatexts,value.datatexts,{"customPanels","settings","customCurrencies"})
+ end
+end
 local elvPolicyFields = {"gearLens", "carboniteRevisited", "actionbar", "nameplates", "movers"}
 local displayMoverRetention
 
@@ -108,6 +120,8 @@ local function effectiveGlobal(value,live,owned)
         local current,default=out[name],globalDefaults and globalDefaults[name]
         if current==nil then out[name]=U.copy(default) else U.fillDefaults(current,default) end
     end
+    local d=globalDefaults and globalDefaults.datatexts
+    if out.datatexts or d then out.datatexts=out.datatexts or{};U.fillDefaults(out.datatexts,d and U.select(d,{"customPanels","settings","customCurrencies"}))end
     styleDefaults(out)
     return out
 end
@@ -188,8 +202,9 @@ for adapterName, definition in pairs(aceDefinitions) do
             if namespace.profiles and namespace.profiles[name] then out.namespaces[key] = U.copy(namespace.profiles[name]) end
         end
         if kind == "elv" and not NS.splitElvGlobals and engine().global then
-            out.global = U.select(engine().global, {"general", "unitframe", "nameplates", "dtbars", "MUI"})
+            out.global = selectedGlobal(engine().global)
         end
+        if kind=="elv"or kind=="private"then out.uiFamily="elvui7"end
         return effective(kind,out,live,owned)
     end
     local function fullCapture() return capture(true) end
@@ -205,7 +220,7 @@ for adapterName, definition in pairs(aceDefinitions) do
         U.bindAll(root.profileKeys,NS.profile)
         if kind == "elv" and snapshot.global then
             root.global = root.global or {}
-            U.patch(root.global,snapshot.global,{"general","unitframe","nameplates","dtbars","MUI"})
+            patchGlobal(root.global,snapshot.global)
         end
         for key,namespace in pairs(root.namespaces or {}) do
             if namespace.profiles and namespace.profiles[NS.profile] and not (snapshot.namespaces or {})[key] then
@@ -278,7 +293,7 @@ for adapterName, definition in pairs(aceDefinitions) do
         end
         if snapshot.global and kind == "elv" then
             local e=engine()
-            if e.global then U.patch(e.global,snapshot.global,{"general","unitframe","nameplates","dtbars","MUI"}) end
+            if e.global then patchGlobal(e.global,snapshot.global) end
             if globalChanged and e.UIScale then e:UIScale() end
         end
         if kind == "private" then
@@ -306,14 +321,14 @@ A.elvglobal={}
 function A.elvglobal.capture()
     local e=engine()
     if not e or not e.data or not e.global then return nil end
-    return {global=effectiveGlobal(U.select(e.global,elvGlobalFields),e.data,true)}
+    return {global=effectiveGlobal(selectedGlobal(e.global),e.data,true),uiFamily="elvui7"}
 end
 function A.elvglobal.stamp(snapshot)
     if not ElvDB then return end
     ElvDB.global=ElvDB.global or {}
     local e=engine()
     local value=effectiveGlobal(snapshot.global,e and e.data)
-    U.patch(ElvDB.global,value,elvGlobalFields)
+    patchGlobal(ElvDB.global,value)
     if e then hydrate(e.data,"global") end
     styleDefaults(ElvDB.global)
 end

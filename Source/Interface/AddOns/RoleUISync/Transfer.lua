@@ -149,7 +149,7 @@ local function validateData(data)
     return out
 end
 function T.export()
-    local db=U.database();local out={format="RoleUISync",schema=1,version=NS.version,templates={},settings={}}
+    local db=U.database();local out={format="RoleUISync",schema=2,uiFamily="elvui7",version=NS.version,templates={},settings={}}
     out.settings.commonSource=db.settings.commonSource;out.settings.modes=U.copy(db.settings.modes);out.settings.wa=U.copy(db.settings.wa)
     for _,role in ipairs({"DPS","HEALER"}) do
         local template=db.templates[role]
@@ -159,13 +159,14 @@ function T.export()
 end
 function T.preview(text)
     local package=T.decode(text)
-    if type(package)~="table" or package.format~="RoleUISync" or package.schema~=1 then error("Unsupported export format.") end
+    if type(package)~="table" or package.format~="RoleUISync" or (package.schema~=1 and package.schema~=2) then error("Unsupported export format.") end
     tableRequired(package.templates,"templates");tableRequired(package.settings,"settings")
     local clean={templates={},settings={modes={}},summary={}}
     for _,role in ipairs({"DPS","HEALER"}) do
         if package.templates[role] then
             local item=package.templates[role];tableRequired(item,"role template")
             local data=validateData(item.data)
+            if package.schema==2 and package.uiFamily~="elvui7"then error("Unsupported UI family.")end
             clean.templates[role]={data=data,revision=tonumber(item.revision) or 1,time=type(item.time)=="string" and item.time or U.when(),imported=true,locked=true}
             clean.summary[#clean.summary+1]=role..": "..(data.wa and data.wa.count or 0).." auras, "..(data.bindings and data.bindings.count or 0).." action keys, "..(data.generalbindings and data.generalbindings.count or 0).." general keys"
         end

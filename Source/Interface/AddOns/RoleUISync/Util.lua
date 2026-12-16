@@ -1,5 +1,5 @@
 local _, NS = ...
-NS.version = "0.4.25-RC2"
+NS.version = "0.4.26-RC1"
 _G.RoleUISync = NS
 NS.adapters = {}
 local U = {}
@@ -135,6 +135,7 @@ function U.database()
     if type(RoleUISyncDB)=="table" and RoleUISyncDB.storage=="RoleUISyncGraph1" then RoleUISyncDB=NS.Storage.decode(RoleUISyncDB) end
     if type(RoleUISyncDB) ~= "table" then RoleUISyncDB = {} end
     local db = RoleUISyncDB
+    if db.schema~=nil and db.schema~=1 then error("Unsupported RoleUISync database schema; data kept unchanged.")end
     db.schema = 1
     db.characters,db.masters,db.templates = db.characters or {},db.masters or {},db.templates or {}
     db.log = db.log or {}
