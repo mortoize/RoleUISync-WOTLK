@@ -31,6 +31,7 @@ class VM(NativeVM):
                 config=json.loads((Path(__file__).parent.parent/'release-manifest.json').read_text('utf-8'))
                 required={'Mortoizes_RaidFails':['Engine.lua','Review.lua'],'Mortoizes_RaidCooldowns':['Core.lua','BossNavigation.lua','BuffWatch.lua'],'Mortoizes_Auctions':['Core.lua','RecipeDetails.lua','Storage.lua']}
                 for item in config['ci_dependencies']:
+                    if item['directory'] not in required:continue
                     directory=item['directory'];files=pinned_core_payload(directory,item['commit'])
                     for name in required[directory]:
                         target=path/directory/'Source'/directory/name;target.parent.mkdir(parents=True,exist_ok=True)
