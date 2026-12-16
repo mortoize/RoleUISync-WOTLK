@@ -67,3 +67,9 @@ The preference-chain legacy case reads the MRC Git tree pinned in ci_dependencie
 Full preference target preparation: `python -X utf8 -B Development/test_multi_preference_work.py` covers eight additional eligible chains and explicit no-preparation RaidFails/InspectData/VisualPlan routes. The fixture uses full RUIS, the existing pinned native MRC/RaidFails/Auctions core modules, and explicit data-backed store/locale/refresh boundaries for other owners; it is not native rendering. `test_preference_freshness_work.py` proves why availability/before capture and Elv second normalization stay fresh. Existing exact ZIP selector applies. Native CPU/heap/latency acceptance remains separate.
 
 Required compiler compatibility: the exact installer payload and inline XML scripts are checked by both pinned Lupa Lua 5.1 and LuaJIT 2.1 backends. Missing backends fail validation. Every LuaJIT function has a separate GC/numeric constant budget of 32768. Run `python -B -m unittest discover -s Development -p test_lua_compat.py` for the focused publisher regression. Native acceptance on both game clients remains separate.
+
+## 0.4.25-RC1 development candidate
+
+Optional private binary-safe buffer for RUI1 text; same limits/checksum, no Graph1 or transaction change.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.

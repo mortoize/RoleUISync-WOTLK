@@ -22,6 +22,8 @@
     "Development/integration_contracts.py",
     "Development/lazy_localization.py",
     "Development/localization.py",
+    "Development/lua_compat.py",
+    "Development/luajit_reference/Transfer.lua",
     "Development/multi_preference_fixture.py",
     "Development/preference-chain-peer.json",
     "Development/preference_chain_fixture.py",
@@ -44,6 +46,8 @@
     "Development/test_lazy_documentation.py",
     "Development/test_locale_preferences.py",
     "Development/test_localization.py",
+    "Development/test_lua_compat.py",
+    "Development/test_luajit_runtime.py",
     "Development/test_multi_preference_work.py",
     "Development/test_omen_preparation_work.py",
     "Development/test_preference_chain_work.py",
@@ -180,8 +184,6 @@
     "docs/zhTW/reference-3.md",
     "publication-manifest.json",
     "release-manifest.json",
-    "requirements-ci.txt",
-    "Development/lua_compat.py",
-    "Development/test_lua_compat.py"
+    "requirements-ci.txt"
   ]
 }

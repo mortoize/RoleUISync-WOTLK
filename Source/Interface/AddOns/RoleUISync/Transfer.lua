@@ -7,18 +7,30 @@ local function checksum(s)
     for i=1,#s do a=(a+s:byte(i))%65521;b=(b+a)%65521 end
     return string.format("%08x",b*65536+a)
 end
+-- Optional built-in LuaJIT buffer; original data format and Lua 5.1 path.
+local newTextBuffer
+do
+    if type(jit)=="table" and type(require)=="function" then
+        local ok,module=pcall(require,"string.buffer")
+        if ok and type(module)=="table" and type(module.new)=="function" then newTextBuffer=module.new end
+    end
+end
 function T.encode(value)
     local parts,nodes={},0
+    local buffer=newTextBuffer and newTextBuffer()
+    local append
+    if buffer then append=function(text)buffer:put(text)end
+    else append=function(text)parts[#parts+1]=text end end
     local function write(v,depth)
         nodes=nodes+1;if nodes>MAX_NODES or depth>64 then error("Export is too large or too deep.") end
         local kind=type(v)
-        if kind=="string" then parts[#parts+1]="S"..#v..":"..v
+        if kind=="string" then append("S"..#v..":"..v)
         elseif kind=="number" then
             if v~=v or v==math.huge or v==-math.huge then error("Invalid number.") end
-            local s=string.format("%.17g",v);parts[#parts+1]="N"..#s..":"..s
-        elseif kind=="boolean" then parts[#parts+1]=v and "T" or "F"
+            local s=string.format("%.17g",v);append("N"..#s..":"..s)
+        elseif kind=="boolean" then append(v and "T" or "F")
         elseif kind=="table" then
-            local keys=U.sortedKeys(v);parts[#parts+1]="M"..#keys..":"
+            local keys=U.sortedKeys(v);append("M"..#keys..":")
             for _,key in ipairs(keys) do
                 if type(key)~="string" and type(key)~="number" then error("Unsupported key.") end
                 write(key,depth+1);write(v[key],depth+1)
@@ -26,7 +38,7 @@ function T.encode(value)
         else error("Unsupported export value.") end
     end
     write(value,0)
-    local payload=table.concat(parts)
+    local payload=buffer and buffer:get()or table.concat(parts)
     if #payload>MAX_BYTES then error("Export exceeds 8 MiB.") end
     return "RUI1:"..checksum(payload)..":"..payload
 end

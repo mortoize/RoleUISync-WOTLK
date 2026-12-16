@@ -1,5 +1,7 @@
 <div align="center">
 
+Development candidate **0.4.25-RC1**: Optional private binary-safe buffer for RUI1 text; same limits/checksum, no Graph1 or transaction change. Native client acceptance pending.
+
 # Mortoize's Role UI Sync
 
 [![CI](https://github.com/mortoize/RoleUISync-WOTLK/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/mortoize/RoleUISync-WOTLK/actions/workflows/ci.yml) [![RC release](https://img.shields.io/github/v/release/mortoize/RoleUISync-WOTLK?include_prereleases&sort=semver&label=release&style=flat)](https://github.com/mortoize/RoleUISync-WOTLK/releases) [![Original WoW 3.3.5a](https://img.shields.io/badge/WoW-3.3.5a-d7b56d?style=flat)](#install-and-update) [![Ten languages](https://img.shields.io/badge/languages-10-76b8e7?style=flat)](#documentation-and-languages)
@@ -41,7 +43,7 @@
 <!-- installer-download:start -->
 **Download the installable RC ZIP:** [RoleUISync-WOTLK-0.4.24-RC2.zip](https://github.com/mortoize/RoleUISync-WOTLK/releases/download/v0.4.24-RC2/RoleUISync-WOTLK-0.4.24-RC2.zip)
 
-Current candidate: **0.4.24-RC2** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/RoleUISync-WOTLK/releases/tag/v0.4.24-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
+Latest published installer: **0.4.24-RC2** — RC prerelease. [Release notes and SHA256 checksums](https://github.com/mortoize/RoleUISync-WOTLK/releases/tag/v0.4.24-RC2). Use the installer ZIP; GitHub's automatic source archive is for development.
 <!-- installer-download:end -->
 
 Close WoW completely, extract every addon folder from the ZIP directly into `Interface/AddOns`, enable the addon and its dependencies, then restart the entire client. Keep your own WTF/SavedVariables when updating.

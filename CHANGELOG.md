@@ -205,3 +205,9 @@ Internal apply comparison no longer clones/default-expands a current.profile tha
 ## Local 0.4.22-RC7 capture work optimization (unpublished)
 
 Already-owned Ace captures avoid a second deep copy, with the original sanitizing path for unusual metadata. Geometry selection and patching avoid helper calls for scalar/identical values. Profiles, defaults, isolated snapshots, protected WA positions and rollback stay supported. Native performance acceptance is pending.
+
+## 0.4.25-RC1 development candidate
+
+Optional private binary-safe buffer for RUI1 text; same limits/checksum, no Graph1 or transaction change.
+
+`python -X utf8 -B Development/test_luajit_runtime.py` checks actual runtime code against frozen previous behavior in real Lua5.1/LuaJIT, including optional module absence. `LUAJIT_KERNEL_ARCHIVE` selects actual installer bytes. Full publication CI remains required; no native WoW/FPS acceptance claimed.
