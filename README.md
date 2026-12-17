@@ -1,3 +1,5 @@
+> Current development candidate: `0.4.27-RC1`, reviewed with ElvUI `2026.12.17-Mortoize-RC4`. See [compatibility](COMPATIBILITY.md). Native acceptance is pending.
+
 <div align="center">
 
 Accepted Lua 5.1/LuaJIT optimization **0.4.26-RC1**. Normal operation accepted by the user; broader native/performance claims remain separate.

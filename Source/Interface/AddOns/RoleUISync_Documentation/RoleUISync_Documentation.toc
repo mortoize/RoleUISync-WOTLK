@@ -1,6 +1,6 @@
 ## Interface: 30300
 ## Title: |cff76b8e7Mortoize's|r |cffd7b56dRole UI Sync|r - Documentation
-## Version: 0.4.26-RC1
+## Version: 0.4.27-RC1
 ## Dependencies: RoleUISync
 ## LoadOnDemand: 1
 GuideData.lua

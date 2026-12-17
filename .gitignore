@@ -232,3 +232,5 @@
 !/Development/test_luajit_runtime.py
 !/Development/luajit_reference/
 !/Development/luajit_reference/Transfer.lua
+
+!/Development/test_ec_navigation.py

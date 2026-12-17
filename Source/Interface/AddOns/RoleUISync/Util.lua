@@ -1,5 +1,5 @@
 local _, NS = ...
-NS.version = "0.4.26-RC1"
+NS.version = "0.4.27-RC1"
 _G.RoleUISync = NS
 NS.adapters = {}
 local U = {}
